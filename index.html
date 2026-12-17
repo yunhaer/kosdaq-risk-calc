@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>코스닥 오버행·보호예수·관리종목 리스크 계산기 (2026 기준)</title>
+<meta name="description" content="CB·BW·유상증자 잠재 물량과 리픽싱 최저한도(70%)를 반영한 총 희석률·희석 후 주당가치, 보호예수 해제 물량의 매물 출회 압력 등급, 그리고 매출액 30억·자본잠식 50%·법차손 등 코스닥 관리종목·상장폐지 자가진단을 한 화면에서 계산합니다.">
+<meta name="keywords" content="코스닥 관리종목,오버행,희석률 계산,리픽싱,CB 전환가액,보호예수 해제,자본잠식,법인세비용차감전계속사업손실,상장폐지 사유,매출액 30억,코스닥 리스크">
+<meta name="author" content="코스닥 리스크 계산기">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#2563eb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://yunhaer.github.io/kosdaq-risk-calc/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Cpath d='M18 40l10-10 7 7 13-13' stroke='%23fff' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+<!-- Open Graph / SNS 공유 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="코스닥 리스크 계산기">
+<meta property="og:title" content="코스닥 오버행·보호예수·관리종목 리스크 계산기">
+<meta property="og:description" content="CB·BW·유증 잠재 물량의 희석률과 보호예수 해제 압력, 관리종목·상장폐지 요건을 2026년 기준으로 자가진단합니다.">
+<meta property="og:image" content="https://yunhaer.github.io/kosdaq-risk-calc/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="코스닥 오버행·보호예수·관리종목 리스크 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://yunhaer.github.io/kosdaq-risk-calc/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="코스닥 오버행·보호예수·관리종목 리스크 계산기">
+<meta name="twitter:description" content="CB·BW·유증 잠재 물량의 희석률과 보호예수 해제 압력, 관리종목·상장폐지 요건을 2026년 기준으로 자가진단합니다.">
+<meta name="twitter:image" content="https://yunhaer.github.io/kosdaq-risk-calc/og-image.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "코스닥 오버행 · 보호예수 · 관리종목 리스크 계산기",
+      "url": "https://yunhaer.github.io/kosdaq-risk-calc/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko",
+      "description": "CB·BW·유상증자 잠재 물량과 리픽싱 최저한도(70%)를 반영한 총 희석률·희석 후 주당가치, 보호예수 해제 물량의 매물 출회 압력 등급, 그리고 매출액 30억·자본잠식 50%·법차손 등 코스닥 관리종목·상장폐지 자가진단을 한 화면에서 계산합니다.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "featureList": [
+        "CB·BW·유상증자 잠재 신주수와 총 희석률 계산",
+        "리픽싱 최저한도(70%) 적용 시 추가 물량 시나리오",
+        "희석 반영 주당 가치와 단기 매물 출회 압력 등급",
+        "매출액·자본잠식·자기자본·법차손·감사의견 체크리스트",
+        "관리종목 지정부터 상장폐지까지 단계별 리스크 점수"
+      ],
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "리픽싱 최저한도 70%는 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "전환사채의 전환가액을 조정할 때 내려갈 수 있는 최저선을 발행 당시 전환가액의 일정 비율(보통 70%)로 정하는 것입니다. 주가가 하락하면 전환가액이 그 하한까지 내려가 같은 금액으로 더 많은 주식이 발행되므로 희석이 커집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "코스닥 관리종목 매출액 기준은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026년 12월 31일까지는 최근 사업연도 매출액 30억 원 미만이 관리종목 지정 사유입니다. 2027년 50억, 2028년 75억, 2029년 이후 100억 원으로 단계적으로 올라갑니다. 최근 사업연도 일평균 시가총액이 600억 원 이상이면 적용에서 제외됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "자본잠식률이 50%면 상장폐지인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 자본잠식률 50% 이상은 관리종목 지정 사유이고, 자본전액잠식은 형식적 상장폐지 사유입니다. 관리종목으로 지정된 다음 해에도 50% 이상이면 상장적격성 실질심사 대상이 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "법인세비용차감전계속사업손실은 어떤 경우 관리종목 사유인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "최근 3개 사업연도 중 2개 사업연도에서 각각 10억 원 이상이면서 사업연도 말 자기자본의 50%를 초과하는 법인세비용차감전계속사업손실이 있고, 최근 사업연도에도 손실이 발생한 경우입니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "yunhaer 도구 모음",
+          "item": "https://yunhaer.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "코스닥 리스크 계산기",
+          "item": "https://yunhaer.github.io/kosdaq-risk-calc/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  *,*::before,*::after{ box-sizing:border-box; }
+  :root{
+    --bg:#f4f6fb;
+    --bg-grad-1:#e8efff;
+    --bg-grad-2:#f7f9fd;
+    --card:#ffffff;
+    --card-soft:#f8fafc;
+    --text:#0f172a;
+    --text-soft:#334155;
+    --muted:#64748b;
+    --border:#e2e8f0;
+    --border-strong:#cbd5e1;
+    --primary:#2563eb;
+    --primary-dark:#1d4ed8;
+    --primary-soft:#eaf1ff;
+    --up:#dc2626;
+    --down:#2563eb;
+    --ok:#059669;
+    --ok-soft:#e7f7f0;
+    --warn:#b45309;
+    --warn-soft:#fff5e6;
+    --danger:#dc2626;
+    --danger-soft:#fdecec;
+    --shadow:0 1px 2px rgba(15,23,42,.06), 0 12px 28px -12px rgba(15,23,42,.18);
+    --radius:18px;
+    --field:#ffffff;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#080e1a;
+      --bg-grad-1:#0e1a30;
+      --bg-grad-2:#080e1a;
+      --card:#111b2e;
+      --card-soft:#0d1626;
+      --text:#e8eefb;
+      --text-soft:#c8d4e8;
+      --muted:#94a7c4;
+      --border:#233149;
+      --border-strong:#33455f;
+      --primary:#60a5fa;
+      --primary-dark:#3b82f6;
+      --primary-soft:#152540;
+      --up:#f87171;
+      --down:#60a5fa;
+      --ok:#34d399;
+      --ok-soft:#0f2b22;
+      --warn:#fbbf24;
+      --warn-soft:#2a2110;
+      --danger:#f87171;
+      --danger-soft:#2a1414;
+      --shadow:0 1px 2px rgba(0,0,0,.4), 0 18px 40px -18px rgba(0,0,0,.7);
+      --field:#0c1524;
+    }
+  }
+  html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+  body{
+    margin:0;
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,"Segoe UI",Roboto,sans-serif;
+    background:
+      radial-gradient(1200px 520px at 50% -260px, var(--bg-grad-1) 0%, transparent 70%),
+      linear-gradient(180deg, var(--bg-grad-2), var(--bg) 320px);
+    color:var(--text);
+    line-height:1.6;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{ color:var(--primary); text-decoration:none; }
+  a:hover{ text-decoration:underline; }
+  .wrap{ width:100%; max-width:1080px; margin:0 auto; padding:0 16px; }
+
+  /* ── 헤더 ── */
+  .site-header{
+    position:sticky; top:0; z-index:30;
+    background:var(--bg);
+    background:color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter:saturate(160%) blur(12px);
+    -webkit-backdrop-filter:saturate(160%) blur(12px);
+    border-bottom:1px solid var(--border);
+  }
+  .header-inner{ display:flex; align-items:center; justify-content:space-between; gap:12px; height:58px; }
+  .brand{ display:flex; align-items:center; gap:8px; font-weight:800; color:var(--text); font-size:1.02rem; letter-spacing:-.02em; }
+  .brand:hover{ text-decoration:none; }
+  .brand .mark{
+    width:28px; height:28px; border-radius:9px; display:grid; place-items:center;
+    background:linear-gradient(140deg,var(--primary),var(--primary-dark)); color:#fff; font-size:15px;
+  }
+  .header-note{ font-size:.8rem; color:var(--muted); white-space:nowrap; }
+  @media (max-width:520px){ .header-note{ display:none; } }
+
+  /* ── 히어로 ── */
+  .hero{ padding:34px 0 10px; text-align:center; }
+  .hero h1{
+    margin:0 0 10px; font-size:clamp(1.45rem, 4.6vw, 2.15rem); line-height:1.32;
+    letter-spacing:-.035em; font-weight:800;
+  }
+  .hero h1 .accent{
+    background:linear-gradient(95deg,var(--primary),#7c3aed);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero p{ margin:0 auto; max-width:660px; color:var(--muted); font-size:.95rem; }
+  .badges{ display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:14px; list-style:none; padding:0; }
+  .badges li{
+    font-size:.76rem; font-weight:600; color:var(--text-soft);
+    background:var(--card); border:1px solid var(--border); border-radius:999px; padding:4px 10px;
+  }
+
+  /* ── 광고 자리 ── */
+  .ad-slot{
+    margin:20px 0; min-height:96px; display:flex; flex-direction:column; gap:2px;
+    align-items:center; justify-content:center; text-align:center;
+    border:1px dashed var(--border-strong); border-radius:14px;
+    background:var(--card-soft); color:var(--muted);
+  }
+  .ad-slot span{ font-size:.82rem; font-weight:700; opacity:.75; }
+  .ad-slot small{ font-size:.7rem; opacity:.6; }
+  .ad-slot--inline{ min-height:250px; }
+  @media (max-width:640px){ .ad-slot--inline{ min-height:200px; } }
+
+  /* ── 탭 ── */
+  .tabs{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:6px;
+    background:var(--card); border:1px solid var(--border); border-radius:16px;
+    padding:6px; box-shadow:var(--shadow); margin:22px 0 18px;
+  }
+  .tabs--2{ grid-template-columns:repeat(2,1fr); }
+  .tabs button{
+    appearance:none; border:0; cursor:pointer; font:inherit; font-weight:700; font-size:.9rem;
+    color:var(--muted); background:transparent; border-radius:11px; padding:11px 6px;
+    transition:background .18s ease, color .18s ease, transform .12s ease;
+    display:flex; flex-direction:column; align-items:center; gap:2px; line-height:1.25;
+    letter-spacing:-.02em;
+  }
+  .tabs button small{ font-size:.7rem; font-weight:500; opacity:.75; }
+  .tabs button:hover{ color:var(--text); background:var(--card-soft); }
+  .tabs button[aria-selected="true"]{
+    color:#fff; background:linear-gradient(140deg,var(--primary),var(--primary-dark));
+    box-shadow:0 8px 20px -10px var(--primary);
+  }
+  .tabs button[aria-selected="true"] small{ opacity:.9; }
+
+  /* ── 카드 & 레이아웃 ── */
+  .panel{ display:none; }
+  .panel.is-active{ display:block; animation:fade .22s ease both; }
+  @keyframes fade{ from{ opacity:0; transform:translateY(6px); } to{ opacity:1; transform:none; } }
+  .calc{ display:grid; grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr); gap:16px; align-items:start; }
+  @media (max-width:880px){ .calc{ grid-template-columns:1fr; } }
+  .card{
+    background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+    padding:20px; box-shadow:var(--shadow);
+  }
+  .card--result{ position:sticky; top:72px; }
+  @media (max-width:880px){ .card--result{ position:static; } }
+  .card h2{ margin:0 0 4px; font-size:1.02rem; letter-spacing:-.03em; font-weight:800; }
+  .card h2 .num{
+    display:inline-grid; place-items:center; width:22px; height:22px; border-radius:7px;
+    background:var(--primary-soft); color:var(--primary); font-size:.76rem; margin-right:7px;
+    vertical-align:2px;
+  }
+  .card .sub{ margin:0 0 16px; font-size:.82rem; color:var(--muted); }
+
+  /* ── 입력 필드 ── */
+  .fields{ display:grid; gap:12px; }
+  .fields--2{ grid-template-columns:1fr 1fr; }
+  .fields--3{ grid-template-columns:repeat(3,1fr); }
+  @media (max-width:520px){ .fields--2,.fields--3{ grid-template-columns:1fr; } }
+  .field{ display:block; }
+  .field > .field-label{
+    display:flex; align-items:center; gap:5px; margin-bottom:6px;
+    font-size:.82rem; font-weight:700; color:var(--text-soft);
+  }
+  .field .hint{ font-size:.72rem; font-weight:500; color:var(--muted); }
+  .input-wrap{ position:relative; display:flex; align-items:center; }
+  .input-wrap input{
+    width:100%; font:inherit; font-weight:700; font-size:1rem; color:var(--text);
+    background:var(--field); border:1.5px solid var(--border); border-radius:12px;
+    padding:12px 40px 12px 13px; transition:border-color .15s ease, box-shadow .15s ease;
+    font-variant-numeric:tabular-nums;
+  }
+  .input-wrap input::-webkit-outer-spin-button,
+  .input-wrap input::-webkit-inner-spin-button{ -webkit-appearance:none; margin:0; }
+  .input-wrap input:hover{ border-color:var(--border-strong); }
+  .input-wrap input:focus{
+    outline:none; border-color:var(--primary);
+    box-shadow:0 0 0 4px rgba(37,99,235,.16);
+    box-shadow:0 0 0 4px color-mix(in srgb, var(--primary) 16%, transparent);
+  }
+  .input-wrap .unit{
+    position:absolute; right:13px; font-size:.82rem; font-weight:700; color:var(--muted);
+    pointer-events:none;
+  }
+  .input-wrap input:disabled{ background:var(--card-soft); color:var(--muted); }
+  .input-wrap input[type="date"]{ padding-right:12px; font-size:.92rem; }
+  input[type="text"].plain, textarea{
+    width:100%; font:inherit; font-size:.95rem; color:var(--text);
+    background:var(--field); border:1.5px solid var(--border); border-radius:12px; padding:11px 13px;
+  }
+  textarea{ resize:vertical; min-height:76px; line-height:1.6; }
+  input[type="text"].plain:focus, textarea:focus{ outline:none; border-color:var(--primary); box-shadow:0 0 0 4px color-mix(in srgb, var(--primary) 16%, transparent); }
+  select{
+    width:100%; font:inherit; font-weight:700; font-size:.95rem; color:var(--text);
+    background:var(--field); border:1.5px solid var(--border); border-radius:12px; padding:12px 13px;
+    appearance:none; cursor:pointer;
+    background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+    background-position:calc(100% - 18px) 52%, calc(100% - 13px) 52%;
+    background-size:5px 5px,5px 5px; background-repeat:no-repeat;
+  }
+  select:focus{ outline:none; border-color:var(--primary); box-shadow:0 0 0 4px color-mix(in srgb, var(--primary) 16%, transparent); }
+
+  /* ── 세그먼트 ── */
+  .segment{ display:inline-flex; background:var(--card-soft); border:1px solid var(--border); border-radius:11px; padding:3px; gap:3px; flex-wrap:wrap; }
+  .segment button{
+    appearance:none; border:0; cursor:pointer; font:inherit; font-size:.8rem; font-weight:700;
+    color:var(--muted); background:transparent; padding:7px 12px; border-radius:8px; white-space:nowrap;
+  }
+  .segment button[aria-pressed="true"]{ background:var(--card); color:var(--primary); box-shadow:0 1px 3px rgba(15,23,42,.14); }
+  @media (prefers-color-scheme: dark){ .segment button[aria-pressed="true"]{ background:var(--primary-soft); } }
+  .seg-row{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; justify-content:space-between; margin-bottom:14px; }
+  .seg-row .seg-label{ font-size:.8rem; font-weight:700; color:var(--muted); }
+
+  /* ── 체크박스 ── */
+  .check{
+    display:flex; align-items:flex-start; gap:9px; padding:10px 12px; border:1.5px solid var(--border);
+    border-radius:12px; background:var(--field); cursor:pointer; font-size:.85rem; font-weight:600; color:var(--text-soft);
+  }
+  .check input{ appearance:none; width:18px; height:18px; flex:0 0 18px; margin:2px 0 0; border:1.5px solid var(--border-strong);
+    border-radius:6px; background:var(--card); cursor:pointer; display:grid; place-items:center; transition:all .15s ease; }
+  .check input:checked{ background:var(--primary); border-color:var(--primary); }
+  .check input:checked::after{ content:""; width:9px; height:5px; border-left:2px solid #fff; border-bottom:2px solid #fff; transform:rotate(-45deg) translateY(-1px); }
+  .check:has(input:checked){ border-color:color-mix(in srgb,var(--primary) 45%, var(--border)); background:var(--primary-soft); }
+  .check small{ display:block; font-size:.74rem; font-weight:500; color:var(--muted); margin-top:2px; }
+
+  .btn{
+    appearance:none; cursor:pointer; font:inherit; font-weight:700; font-size:.86rem;
+    border-radius:11px; padding:11px 15px; border:1.5px solid var(--border);
+    background:var(--card); color:var(--text-soft); transition:all .15s ease;
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  }
+  .btn:hover{ border-color:var(--border-strong); background:var(--card-soft); color:var(--text); }
+  .btn--dashed{ border-style:dashed; width:100%; margin-top:10px; color:var(--primary); border-color:color-mix(in srgb,var(--primary) 38%, var(--border)); }
+  .btn--primary{ background:linear-gradient(140deg,var(--primary),var(--primary-dark)); border-color:transparent; color:#fff; }
+  .btn--primary:hover{ filter:brightness(1.06); color:#fff; }
+  .btn--sm{ padding:8px 12px; font-size:.8rem; }
+  .btn-row{ display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
+  .btn-row .btn{ flex:1; min-width:120px; }
+
+  /* ── 결과 ── */
+  .big{
+    background:linear-gradient(150deg, var(--primary-soft), var(--card) 62%);
+    background:linear-gradient(150deg, color-mix(in srgb,var(--primary) 12%, var(--card)), var(--card) 62%);
+    border:1px solid var(--border);
+    border:1px solid color-mix(in srgb,var(--primary) 22%, var(--border));
+    border-radius:15px; padding:16px 16px 14px; margin-bottom:14px;
+  }
+  .big .big-label{ display:block; font-size:.8rem; font-weight:700; color:var(--muted); margin-bottom:2px; }
+  .big strong{ display:block; font-size:clamp(1.6rem,6vw,2.1rem); font-weight:800; letter-spacing:-.04em; line-height:1.2; font-variant-numeric:tabular-nums; }
+  .big .chip{
+    display:inline-block; margin-top:8px; font-size:.78rem; font-weight:800; border-radius:999px; padding:3px 10px;
+    background:var(--card); border:1px solid var(--border); color:var(--muted); font-variant-numeric:tabular-nums;
+  }
+  .rows{ display:grid; }
+  .row{
+    display:flex; align-items:baseline; justify-content:space-between; gap:10px;
+    padding:9px 0; border-bottom:1px dashed var(--border); font-size:.88rem;
+  }
+  .row:last-child{ border-bottom:0; }
+  .row dt, .row .k{ color:var(--muted); font-weight:600; }
+  .row dd, .row .v{ margin:0; font-weight:800; font-variant-numeric:tabular-nums; text-align:right; letter-spacing:-.01em; }
+  .row--hl{ background:var(--primary-soft); margin:6px -10px; padding:11px 10px; border-radius:10px; border-bottom:0; }
+  .row--hl .k{ color:var(--primary); font-weight:800; }
+  .up{ color:var(--up) !important; }
+  .down{ color:var(--down) !important; }
+  .zero{ color:var(--muted) !important; }
+  .ok{ color:var(--ok) !important; }
+  .warn{ color:var(--warn) !important; }
+  .danger{ color:var(--danger) !important; }
+  .note{
+    margin-top:12px; font-size:.76rem; color:var(--muted);
+    background:var(--card-soft); border:1px solid var(--border); border-radius:11px; padding:10px 12px;
+  }
+  .note strong{ color:var(--text-soft); }
+  .note.warn{ border-color:color-mix(in srgb,var(--warn) 34%, var(--border)); background:var(--warn-soft); color:var(--text-soft); }
+  .note.danger{ border-color:color-mix(in srgb,var(--danger) 34%, var(--border)); background:var(--danger-soft); color:var(--text-soft); }
+  .note.ok{ border-color:color-mix(in srgb,var(--ok) 34%, var(--border)); background:var(--ok-soft); color:var(--text-soft); }
+
+  /* ── 상태 배지 ── */
+  .status{
+    display:flex; align-items:center; gap:10px; border-radius:14px; padding:13px 15px; margin-bottom:14px;
+    border:1px solid var(--border); background:var(--card-soft); font-weight:800; letter-spacing:-.02em;
+  }
+  .status .dot{ width:11px; height:11px; border-radius:50%; background:var(--muted); flex:0 0 11px; }
+  .status small{ display:block; font-size:.76rem; font-weight:600; color:var(--muted); letter-spacing:0; }
+  .status--ok{ background:var(--ok-soft); border-color:color-mix(in srgb,var(--ok) 30%, var(--border)); color:var(--ok); }
+  .status--ok .dot{ background:var(--ok); }
+  .status--warn{ background:var(--warn-soft); border-color:color-mix(in srgb,var(--warn) 30%, var(--border)); color:var(--warn); }
+  .status--warn .dot{ background:var(--warn); }
+  .status--danger{ background:var(--danger-soft); border-color:color-mix(in srgb,var(--danger) 32%, var(--border)); color:var(--danger); }
+  .status--danger .dot{ background:var(--danger); }
+
+  /* ── 결과 표 ── */
+  .table-wrap{ margin-top:14px; overflow-x:auto; border:1px solid var(--border); border-radius:12px; }
+  table{ width:100%; border-collapse:collapse; font-size:.8rem; font-variant-numeric:tabular-nums; }
+  caption{ caption-side:top; text-align:left; font-size:.76rem; font-weight:700; color:var(--muted); padding:8px 10px; background:var(--card-soft); border-bottom:1px solid var(--border); }
+  th, td{ padding:8px 10px; text-align:right; white-space:nowrap; border-bottom:1px solid var(--border); }
+  th{ font-size:.72rem; color:var(--muted); font-weight:700; background:var(--card-soft); }
+  th:first-child, td:first-child{ text-align:left; }
+  tr:last-child td{ border-bottom:0; }
+  tr.is-total td{ font-weight:800; background:color-mix(in srgb,var(--primary) 6%, transparent); }
+  tr.is-mark td{ background:var(--warn-soft); font-weight:800; }
+  td.wrap-cell{ white-space:normal; min-width:150px; }
+
+  /* ── 차트 ── */
+  .chart{ margin-top:14px; }
+  .chart svg{ width:100%; height:auto; display:block; overflow:visible; }
+  .chart figcaption{ font-size:.74rem; color:var(--muted); margin-top:6px; }
+  .legend{ display:flex; flex-wrap:wrap; gap:10px; margin-top:8px; font-size:.74rem; color:var(--muted); }
+  .legend i{ display:inline-block; width:9px; height:9px; border-radius:3px; margin-right:4px; }
+
+  /* ── 점수 게이지 ── */
+  .score{
+    display:flex; align-items:center; gap:14px; border:1px solid var(--border); border-radius:15px;
+    padding:14px 16px; background:var(--card-soft); margin-bottom:14px;
+  }
+  .score .num{ font-size:2rem; font-weight:800; letter-spacing:-.04em; line-height:1; font-variant-numeric:tabular-nums; }
+  .score .num small{ font-size:.8rem; font-weight:700; color:var(--muted); letter-spacing:0; }
+  .score .meta{ flex:1; min-width:0; }
+  .score .meta b{ display:block; font-size:.86rem; }
+  .score .meta span{ font-size:.76rem; color:var(--muted); }
+  .meter{ height:8px; border-radius:999px; background:var(--border); overflow:hidden; margin-top:7px; }
+  .meter > i{ display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,var(--ok),var(--warn),var(--danger)); width:0; transition:width .25s ease; }
+
+  /* ── 리스크 항목 ── */
+  .items{ display:grid; gap:8px; margin-top:12px; }
+  .item{
+    border:1px solid var(--border); border-radius:12px; padding:11px 13px; background:var(--card-soft);
+    display:grid; gap:3px;
+  }
+  .item .head{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .item .head b{ font-size:.85rem; letter-spacing:-.01em; }
+  .item .desc{ font-size:.76rem; color:var(--muted); }
+  .item .num{ font-size:.78rem; font-weight:800; font-variant-numeric:tabular-nums; }
+  .tag{
+    font-size:.7rem; font-weight:800; border-radius:999px; padding:2px 9px; white-space:nowrap;
+    background:var(--card); border:1px solid var(--border); color:var(--muted);
+  }
+  .tag--danger{ background:var(--danger-soft); color:var(--danger); border-color:color-mix(in srgb,var(--danger) 32%, var(--border)); }
+  .tag--warn{ background:var(--warn-soft); color:var(--warn); border-color:color-mix(in srgb,var(--warn) 32%, var(--border)); }
+  .tag--ok{ background:var(--ok-soft); color:var(--ok); border-color:color-mix(in srgb,var(--ok) 30%, var(--border)); }
+
+  /* ── 프리셋 ── */
+  .presets{ display:flex; flex-wrap:wrap; gap:7px; margin:0 0 16px; }
+  .presets button{
+    appearance:none; cursor:pointer; font:inherit; font-size:.78rem; font-weight:700;
+    border:1.5px solid var(--border); background:var(--card); color:var(--text-soft);
+    border-radius:999px; padding:7px 12px;
+  }
+  .presets button:hover{ border-color:var(--primary); color:var(--primary); }
+
+  /* ── 모달 ── */
+  .modal{
+    position:fixed; inset:0; z-index:80; display:none; place-items:center; padding:16px;
+    background:rgba(8,14,26,.55); backdrop-filter:blur(3px);
+  }
+  .modal.is-open{ display:grid; }
+  .modal .sheet{
+    background:var(--card); border:1px solid var(--border); border-radius:18px; box-shadow:var(--shadow);
+    width:100%; max-width:720px; max-height:86vh; display:flex; flex-direction:column; overflow:hidden;
+  }
+  .modal .sheet header{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px 16px; border-bottom:1px solid var(--border); }
+  .modal .sheet header strong{ font-size:.95rem; }
+  .modal .sheet .body{ padding:16px; overflow:auto; }
+  .modal .sheet footer{ padding:12px 16px; border-top:1px solid var(--border); display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; }
+  .draft{
+    white-space:pre-wrap; word-break:break-word; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:.8rem; line-height:1.75; background:var(--card-soft); border:1px solid var(--border);
+    border-radius:12px; padding:16px; margin:0; color:var(--text-soft);
+  }
+
+  /* ── 안내/FAQ ── */
+  .prose{ margin-top:16px; }
+  .prose h2{ font-size:1.05rem; margin:0 0 10px; letter-spacing:-.03em; }
+  .prose h3{ font-size:.92rem; margin:18px 0 6px; }
+  .prose p, .prose li{ font-size:.87rem; color:var(--text-soft); }
+  .prose ol, .prose ul{ padding-left:20px; margin:8px 0; }
+  .prose li{ margin:4px 0; }
+  .formula{
+    display:block; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:.8rem; background:var(--card-soft); border:1px solid var(--border);
+    border-radius:10px; padding:11px 13px; margin:8px 0; color:var(--text-soft);
+    overflow-x:auto; white-space:nowrap;
+  }
+  details{
+    border:1px solid var(--border); border-radius:12px; padding:0; margin:8px 0;
+    background:var(--card-soft); overflow:hidden;
+  }
+  details summary{
+    cursor:pointer; padding:12px 14px; font-size:.87rem; font-weight:700; color:var(--text);
+    list-style:none; display:flex; justify-content:space-between; align-items:center; gap:10px;
+  }
+  details summary::-webkit-details-marker{ display:none; }
+  details summary::after{ content:"+"; font-weight:800; color:var(--primary); font-size:1rem; }
+  details[open] summary::after{ content:"−"; }
+  details .body{ padding:0 14px 13px; font-size:.84rem; color:var(--text-soft); }
+  details .body p{ margin:0 0 8px; }
+
+  /* ── 푸터 ── */
+  .site-footer{
+    margin-top:28px; padding:22px 0 34px; border-top:1px solid var(--border);
+    color:var(--muted); font-size:.78rem;
+  }
+  .site-footer .disclaimer{
+    background:var(--card); border:1px solid var(--border); border-radius:13px;
+    padding:13px 15px; margin-bottom:12px; line-height:1.65;
+  }
+  .site-footer .disclaimer strong{ color:var(--text-soft); }
+  .site-footer .meta{ display:flex; flex-wrap:wrap; gap:6px 14px; justify-content:space-between; }
+  .site-footer .links{ line-height:2; }
+  .skip{ position:absolute; left:-9999px; }
+  .skip:focus{ left:8px; top:8px; background:var(--card); padding:8px 12px; border-radius:8px; z-index:99; }
+  :focus-visible{ outline:2px solid var(--primary); outline-offset:2px; }
+  @media print{
+    .tabs,.ad-slot,.site-header,.presets{ display:none !important; }
+    .panel{ display:block !important; }
+    body{ background:#fff; }
+    .card{ box-shadow:none; border-color:#ccc; }
+    body.printing > :not(.modal){ display:none !important; }
+    body.printing .modal{ position:static; display:block; background:#fff; padding:0; }
+    body.printing .modal .sheet{ max-height:none; max-width:100%; border:0; box-shadow:none; border-radius:0; }
+    body.printing .modal .sheet header,
+    body.printing .modal .sheet footer{ display:none !important; }
+    body.printing .modal .sheet .body{ overflow:visible; padding:0; }
+    body.printing .draft{ border:0; background:#fff; font-size:11pt; line-height:1.9; white-space:pre-wrap; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#calc">계산기로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true">📉</span>코스닥 리스크 계산기</a>
+    <span class="header-note">2026년 기준 · 서버 전송 없음</span>
+  </div>
+</header>
+
+<main class="wrap" id="calc">
+  <section class="hero">
+    <h1>오버행·희석부터 <span class="accent">관리종목 탈락</span>까지 한 번에</h1>
+    <p>CB·BW·유상증자 잠재 물량의 희석률과 보호예수 해제 압력, 그리고 매출액·자본잠식·법차손 기준의 관리종목 리스크를 2026년 규정으로 자가진단합니다.</p>
+    <ul class="badges">
+      <li>✅ 리픽싱 최저한도 반영</li>
+      <li>✅ 보호예수 해제 물량</li>
+      <li>✅ 관리종목 체크리스트</li>
+      <li>✅ 입력값은 브라우저에서만</li>
+    </ul>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="계산기 종류">
+    <button role="tab" id="tab-dilution" aria-controls="panel-dilution" aria-selected="true" data-tab="dilution">
+      오버행 · 리픽싱<small>희석률 계산</small>
+    </button>
+    <button role="tab" id="tab-manage" aria-controls="panel-manage" aria-selected="false" data-tab="manage">
+      관리종목 · 상폐<small>자가진단</small>
+    </button>
+    <button role="tab" id="tab-guide" aria-controls="panel-guide" aria-selected="false" data-tab="guide">
+      기준 · FAQ<small>규정 요약</small>
+    </button>
+  </div>
+
+  <!-- ══════════ 1. 오버행 / 희석 ══════════ -->
+  <section class="panel is-active" id="panel-dilution" role="tabpanel" aria-labelledby="tab-dilution" tabindex="0">
+    <div class="calc">
+      <div class="card">
+        <h2><span class="num">1</span>발행 정보 입력</h2>
+        <p class="sub">미상환 잔액과 전환가액을 넣으면 잠재 신주수를 계산합니다.</p>
+
+        <div class="presets" id="presets-dilution" role="group" aria-label="예시 불러오기">
+          <button type="button" data-preset="cb">CB 200억 · 리픽싱 70%</button>
+          <button type="button" data-preset="mixed">CB+BW+유증 혼합</button>
+        </div>
+
+        <div class="fields fields--2">
+          <label class="field">
+            <span class="field-label">현재 발행주식수</span>
+            <span class="input-wrap"><input id="in-shares" data-num inputmode="numeric" value="12000000" autocomplete="off"><span class="unit">주</span></span>
+          </label>
+          <label class="field">
+            <span class="field-label">현재 주가</span>
+            <span class="input-wrap"><input id="in-price" data-num inputmode="numeric" value="4500" autocomplete="off"><span class="unit">원</span></span>
+          </label>
+        </div>
+
+        <h3 style="font-size:.86rem;margin:18px 0 8px;letter-spacing:-.02em;">전환사채(CB)</h3>
+        <div class="fields fields--2">
+          <label class="field">
+            <span class="field-label">미상환 잔액</span>
+            <span class="input-wrap"><input id="in-cb-bal" data-num inputmode="numeric" value="20000000000" autocomplete="off"><span class="unit">원</span></span>
+          </label>
+          <label class="field">
+            <span class="field-label">전환가액</span>
+            <span class="input-wrap"><input id="in-cb-price" data-num inputmode="numeric" value="5000" autocomplete="off"><span class="unit">원</span></span>
+          </label>
+        </div>
+        <div class="fields" style="margin-top:12px;">
+          <label class="field">
+            <span class="field-label">리픽싱 최저한도 <span class="hint">발행 당시 전환가액 대비</span></span>
+            <select id="sel-refix">
+              <option value="1">100% (리픽싱 없음)</option>
+              <option value="0.9">90%</option>
+              <option value="0.8">80%</option>
+              <option value="0.7" selected>70% (실무 일반)</option>
+            </select>
+          </label>
+        </div>
+
+        <h3 style="font-size:.86rem;margin:18px 0 8px;letter-spacing:-.02em;">신주인수권부사채(BW)</h3>
+        <div class="fields fields--2">
+          <label class="field">
+            <span class="field-label">미상환 잔액</span>
+            <span class="input-wrap"><input id="in-bw-bal" data-num inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></span>
+          </label>
+          <label class="field">
+            <span class="field-label">행사가액</span>
+            <span class="input-wrap"><input id="in-bw-price" data-num inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></span>
+          </label>
+        </div>
+
+        <h3 style="font-size:.86rem;margin:18px 0 8px;letter-spacing:-.02em;">유상증자 · 보호예수</h3>
+        <div class="fields fields--2">
+          <label class="field">
+            <span class="field-label">유상증자 신주수 <span class="hint">확정 물량</span></span>
+            <span class="input-wrap"><input id="in-new" data-num inputmode="numeric" value="0" autocomplete="off"><span class="unit">주</span></span>
+          </label>
+          <label class="field">
+            <span class="field-label">보호예수 해제 예정</span>
+            <span class="input-wrap"><input id="in-lockup" data-num inputmode="numeric" value="600000" autocomplete="off"><span class="unit">주</span></span>
+          </label>
+        </div>
+        <div class="fields" style="margin-top:12px;">
+          <label class="field">
+            <span class="field-label">보호예수 해제 예정일 <span class="hint">선택</span></span>
+            <span class="input-wrap"><input type="date" id="in-lockdate"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card card--result">
+        <h2><span class="num">2</span>희석 결과</h2>
+        <p class="sub">리픽싱 하한까지 내려간 최악의 경우를 기본으로 계산합니다.</p>
+
+        <div class="big">
+          <span class="big-label">총 잠재 희석률 <span style="font-weight:600">(기존 주식 대비)</span></span>
+          <strong id="out-dilution">—</strong>
+          <span class="chip" id="out-dilution-full">완전희석 기준 —</span>
+        </div>
+
+        <div class="score" style="margin-bottom:14px;">
+          <div class="num" id="out-pressure-score">—<small>/100</small></div>
+          <div class="meta">
+            <b id="out-pressure-grade">—</b>
+            <span>단기 매물 출회 압력</span>
+            <div class="meter"><i id="out-pressure-meter"></i></div>
+          </div>
+        </div>
+
+        <dl class="rows">
+          <div class="row"><dt class="k">잠재 신주수 (리픽싱 반영)</dt><dd class="v" id="out-potential">—</dd></div>
+          <div class="row"><dt class="k">리픽싱 전 신주수</dt><dd class="v" id="out-potential-base">—</dd></div>
+          <div class="row"><dt class="k">리픽싱으로 늘어나는 물량</dt><dd class="v" id="out-refix-extra">—</dd></div>
+          <div class="row"><dt class="k">희석 반영 주당 가치</dt><dd class="v" id="out-fair">—</dd></div>
+          <div class="row"><dt class="k">현재가 대비</dt><dd class="v" id="out-fair-gap">—</dd></div>
+          <div class="row"><dt class="k">보호예수 해제 비율</dt><dd class="v" id="out-lockup-ratio">—</dd></div>
+          <div class="row row--hl"><dt class="k">해제 물량의 시가 환산</dt><dd class="v" id="out-lockup-value">—</dd></div>
+        </dl>
+
+        <div class="table-wrap">
+          <table>
+            <caption>증권별 잠재 신주수</caption>
+            <thead><tr><th scope="col">구분</th><th scope="col">금액</th><th scope="col">가격</th><th scope="col">신주수</th></tr></thead>
+            <tbody id="out-sec-table"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="calc" style="margin-top:16px;">
+      <div class="card">
+        <h2><span class="num">3</span>리픽싱 시나리오</h2>
+        <p class="sub">전환가액이 어디까지 내려가는지에 따른 희석률입니다.</p>
+        <div id="chart-dilution"></div>
+        <div class="table-wrap">
+          <table>
+            <caption>전환가액 조정률별 결과</caption>
+            <thead><tr><th scope="col">조정률</th><th scope="col">전환가액</th><th scope="col">신주수</th><th scope="col">희석률</th><th scope="col">희석 후 가치</th></tr></thead>
+            <tbody id="out-scenario-table"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h2><span class="num">4</span>해석</h2>
+        <p class="sub">숫자가 말하는 것</p>
+        <div class="items" id="out-dilution-notes"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 2. 관리종목 ══════════ -->
+  <section class="panel" id="panel-manage" role="tabpanel" aria-labelledby="tab-manage" tabindex="0">
+    <div class="calc">
+      <div class="card">
+        <h2><span class="num">1</span>재무 지표 입력</h2>
+        <p class="sub">최근 사업연도(2026년 3월 제출 감사보고서) 기준으로 넣어 주세요.</p>
+
+        <div class="presets" id="presets-manage" role="group" aria-label="예시 불러오기">
+          <button type="button" data-preset="safe">건전한 기업</button>
+          <button type="button" data-preset="watch">매출 미달 · 적자</button>
+          <button type="button" data-preset="risk">자본잠식 위험</button>
+        </div>
+
+        <div class="fields fields--2">
+          <label class="field">
+            <span class="field-label">최근 사업연도 매출액 <span class="hint">별도 기준</span></span>
+            <span class="input-wrap"><input id="in-rev" data-num inputmode="numeric" value="45000000000" autocomplete="off"><span class="unit">원</span></span>
+          </label>
+          <label class="field">
+            <span class="field-label">최근 일평균 시가총액 <span class="hint">선택 · 600억 이상이면 완충</span></span>
+            <span class="input-wrap"><input id="in-mcap" data-num inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></span>
+          </label>
+          <label class="field">
+            <span class="field-label">자본금</span>
+            <span class="input-wrap"><input id="in-capital" data-num inputmode="numeric" value="5000000000" autocomplete="off"><span class="unit">원</span></span>
+          </label>
+          <label class="field">
+            <span class="field-label">자기자본 <span class="hint">자본총계 − 비지배지분</span></span>
+            <span class="input-wrap"><input id="in-equity" data-num inputmode="numeric" value="30000000000" autocomplete="off"><span class="unit">원</span></span>
+          </label>
+        </div>
+
+        <h3 style="font-size:.86rem;margin:18px 0 8px;letter-spacing:-.02em;">최근 3개 사업연도 법인세비용차감전계속사업손실</h3>
+        <div class="fields fields--3">
+          <label class="field">
+            <span class="field-label">전전년</span>
+            <span class="input-wrap"><input id="in-loss1" data-num inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></span>
+          </label>
+          <label class="field">
+            <span class="field-label">전년</span>
+            <span class="input-wrap"><input id="in-loss2" data-num inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></span>
+          </label>
+          <label class="field">
+            <span class="field-label">최근</span>
+            <span class="input-wrap"><input id="in-loss3" data-num inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></span>
+          </label>
+        </div>
+        <h3 style="font-size:.8rem;margin:14px 0 8px;letter-spacing:-.02em;color:var(--muted);">각 사업연도 말 자기자본</h3>
+        <div class="fields fields--3">
+          <label class="field">
+            <span class="field-label">전전년</span>
+            <span class="input-wrap"><input id="in-eq1" data-num inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></span>
+          </label>
+          <label class="field">
+            <span class="field-label">전년</span>
+            <span class="input-wrap"><input id="in-eq2" data-num inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></span>
+          </label>
+          <label class="field">
+            <span class="field-label">최근</span>
+            <span class="input-wrap"><input id="in-eq3" data-num inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></span>
+          </label>
+        </div>
+
+        <div class="fields" style="margin-top:14px;">
+          <label class="field">
+            <span class="field-label">감사의견</span>
+            <select id="sel-opinion">
+              <option value="adequate" selected>적정</option>
+              <option value="qualified">한정</option>
+              <option value="adverse">부적정</option>
+              <option value="disclaimer">의견거절</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="fields" style="margin-top:12px;gap:8px;">
+          <label class="check">
+            <input type="checkbox" id="chk-exempt">
+            <span>기술성장기업·이익미실현기업 유예 적용
+              <small>상장 초기 일정 사업연도는 매출·법차손 기준이 면제됩니다.</small>
+            </span>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="chk-managed">
+            <span>이미 관리종목으로 지정되어 있습니다
+              <small>같은 사유가 다음 해에도 지속되면 상장적격성 실질심사 대상입니다.</small>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card card--result">
+        <h2><span class="num">2</span>리스크 진단</h2>
+        <p class="sub">사유별 해당 여부와 종합 점수입니다.</p>
+
+        <div class="status" id="st-manage">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="st-manage-text">계산 중…<small></small></span>
+        </div>
+
+        <div class="score">
+          <div class="num" id="out-risk-score">—<small>/100</small></div>
+          <div class="meta">
+            <b id="out-risk-grade">—</b>
+            <span>관리종목·상장폐지 리스크</span>
+            <div class="meter"><i id="out-risk-meter"></i></div>
+          </div>
+        </div>
+
+        <dl class="rows">
+          <div class="row"><dt class="k">최근 매출액</dt><dd class="v" id="out-rev">—</dd></div>
+          <div class="row"><dt class="k">자본잠식률</dt><dd class="v" id="out-impair">—</dd></div>
+          <div class="row"><dt class="k">자기자본</dt><dd class="v" id="out-equity">—</dd></div>
+          <div class="row"><dt class="k">법차손 요건 충족 연도</dt><dd class="v" id="out-loss-years">—</dd></div>
+          <div class="row"><dt class="k">감사의견</dt><dd class="v" id="out-opinion">—</dd></div>
+          <div class="row row--hl"><dt class="k">상장폐지 사유 해당</dt><dd class="v" id="out-delisting">—</dd></div>
+        </dl>
+
+        <div class="items" id="out-risk-items"></div>
+        <p class="note" id="out-manage-note">—</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <h2><span class="num">3</span>다음 단계</h2>
+      <p class="sub">사유가 확인되면 이 순서로 진행됩니다.</p>
+      <div class="items" id="out-steps"></div>
+    </div>
+  </section>
+
+  <!-- ══════════ 3. 기준 ══════════ -->
+  <section class="panel" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" tabindex="0">
+    <div class="card">
+      <div class="prose" style="margin-top:0;">
+        <h2>2026년 코스닥 기준</h2>
+        <div class="table-wrap" style="margin-top:8px;">
+          <table>
+            <caption>관리종목 · 상장폐지 요건 (코스닥시장 상장규정 제53조)</caption>
+            <thead><tr><th scope="col">구분</th><th scope="col">관리종목</th><th scope="col">그다음 단계</th></tr></thead>
+            <tbody>
+              <tr><td>매출액</td><td class="wrap-cell">최근 사업연도 30억 원 미만 (2026년 12월 31일까지)</td><td class="wrap-cell">다음 해에도 미달 → 상장적격성 실질심사</td></tr>
+              <tr><td>법차손</td><td class="wrap-cell">최근 3년 중 2년 각각 10억 원 이상 &amp; 자기자본 50% 초과, 최근 연도에도 손실</td><td class="wrap-cell">다음 해 지속 → 실질심사</td></tr>
+              <tr><td>자본잠식</td><td class="wrap-cell">자본잠식률 50% 이상</td><td class="wrap-cell">전액잠식 → 형식적 상장폐지</td></tr>
+              <tr><td>자기자본</td><td class="wrap-cell">10억 원 미만</td><td class="wrap-cell">다음 해 지속 → 실질심사</td></tr>
+              <tr><td>감사의견</td><td class="wrap-cell">한정 · 부적정 · 의견거절</td><td class="wrap-cell">부적정·의견거절 → 상장폐지 사유</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>매출액 기준은 단계적으로 오릅니다</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">적용 기간</th><th scope="col">기준</th></tr></thead>
+            <tbody>
+              <tr><td>2026년 12월 31일까지</td><td>30억 원</td></tr>
+              <tr><td>2027년</td><td>50억 원</td></tr>
+              <tr><td>2028년</td><td>75억 원</td></tr>
+              <tr><td>2029년 이후</td><td>100억 원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>최근 사업연도 일평균 시가총액 600억 원 이상이면 매출액 미달에 따른 관리종목 지정과 실질심사 사유에서 제외됩니다(2027년 1월 1일부터 모든 상장법인으로 확대).</p>
+
+        <h3>계산 공식</h3>
+        <span class="formula">잠재 신주수 = CB 잔액 ÷ 전환가액 + BW 잔액 ÷ 행사가액 + 유상증자 신주수</span>
+        <span class="formula">리픽싱 반영 = CB 잔액 ÷ (전환가액 × 최저한도)</span>
+        <span class="formula">희석률(기존 대비) = 잠재 신주수 ÷ 현재 발행주식수 × 100</span>
+        <span class="formula">희석 후 주당가치 = 현재 주가 × 현재 주식수 ÷ (현재 주식수 + 잠재 신주수)</span>
+        <span class="formula">자본잠식률 = (자본금 − 자기자본) ÷ 자본금 × 100</span>
+
+        <h2 style="margin-top:22px;">자주 묻는 질문</h2>
+        <details>
+          <summary>희석률은 어떤 기준으로 봐야 하나요?</summary>
+          <div class="body"><p>기존 발행주식수 대비 잠재 신주수 비율(이 계산기의 기본값)과, 잠재 물량까지 포함한 완전희석 기준(잠재 신주수 ÷ (기존 + 잠재))을 함께 봅니다. 전자는 "지금 주식이 몇 % 희석되는가", 후자는 "희석 후 회사에서 내 지분이 몇 %인가"입니다.</p></div>
+        </details>
+        <details>
+          <summary>보호예수 해제가 왜 악재인가요?</summary>
+          <div class="body"><p>보호예수는 일정 기간 주식을 팔 수 없도록 묶어 두는 제도입니다. 해제되면 그 물량이 곧바로 시장에 나올 수 있어, 해제 물량이 발행주식수의 큰 비중을 차지할수록 단기 매물 압력이 커집니다. 실제로는 해제 뒤에도 계속 보유하는 경우가 많아 전량 출회를 가정한 것은 최악의 시나리오입니다.</p></div>
+        </details>
+        <details>
+          <summary>자본잠식률 50%는 어떻게 계산하나요?</summary>
+          <div class="body"><p>(자본금 − 자기자본) ÷ 자본금입니다. 자본금 50억 원, 자기자본 20억 원이면 (50−20)÷50 = 60%입니다. 자기자본이 0 이하이면 전액잠식으로 형식적 상장폐지 사유가 됩니다.</p></div>
+        </details>
+        <details>
+          <summary>법차손 요건은 왜 3년 중 2년인가요?</summary>
+          <div class="body"><p>단기 적자와 구조적 적자를 구분하기 위해서입니다. 최근 3개 사업연도 중 2개 연도에서 각각 10억 원 이상이면서 그 해 말 자기자본의 50%를 넘는 법인세비용차감전계속사업손실이 있고, 최근 사업연도에도 손실이 발생해야 관리종목 사유가 됩니다.</p></div>
+        </details>
+        <details>
+          <summary>계산 결과가 실제 지정과 다른 이유는?</summary>
+          <div class="body"><p>실제 판정은 한국거래소가 감사의견이 적정인 재무제표로 하며, 연결·별도 기준 구분, 비지배지분 제외, 기술성장기업 유예, 시가총액 완충, 리픽싱 평가손실 조정 등이 적용됩니다. 이 계산기는 주요 요건만 단순화해 자가진단용으로 제공합니다.</p></div>
+        </details>
+
+        <h2 style="margin-top:22px;">한계와 면책</h2>
+        <p>이 계산기는 공개된 상장규정을 단순화한 <strong>참고용</strong> 도구입니다. 관리종목·상장폐지 여부는 한국거래소의 판정에 따르며, 투자 판단과 그 결과의 책임은 투자자 본인에게 있습니다.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclaimer">
+      <strong>면책 안내</strong> — 이 페이지는 참고용 계산기이며 투자 권유가 아닙니다. 관리종목·상장폐지 판정은 한국거래소가 확인된 재무제표와 규정으로 결정합니다. 투자 판단과 그 결과에 대한 책임은 투자자 본인에게 있습니다.
+    </p>
+    <div class="meta">
+      <span>© 2026 코스닥 리스크 계산기 · 오버행 · 보호예수 · 관리종목</span>
+      <span><a href="./privacy.html">개인정보처리방침</a> · <a href="#calc">맨 위로</a></span>
+    </div>
+    <div class="links">
+      함께 쓰는 계산기 — <a href="https://yunhaer.github.io/stock-calc/" rel="noopener">주식 물타기·양도세</a> · <a href="https://yunhaer.github.io/dilution-sim/" rel="noopener">CB·유상증자 희석</a> · <a href="https://yunhaer.github.io/health-tax-break-even/" rel="noopener">건보료·금융소득 손익분기</a> · <a href="https://yunhaer.github.io/legal-claims-kit/" rel="noopener">지연이자·인지대·내용증명</a> · <a href="https://yunhaer.github.io/image-tools/" rel="noopener">이미지 압축·리사이즈</a> · <a href="https://yunhaer.github.io/ai-upscaler/" rel="noopener">AI 화질 업스케일러</a> · <a href="https://yunhaer.github.io/pdf-tools/" rel="noopener">PDF 보안 도구</a> · <a href="https://yunhaer.github.io/thumb-maker/" rel="noopener">썸네일 제작기</a> · <a href="https://yunhaer.github.io/qr-studio/" rel="noopener">QR 코드 스튜디오</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ================= 계산 로직 ================= */
+  /* CORE:START */
+  var YEAR = 2026;
+  var REV_LIMIT = 3000000000;       /* 2026년까지 30억 */
+  var MCAP_BUFFER = 60000000000;    /* 일평균 시총 600억 */
+  var LOSS_MIN = 1000000000;        /* 법차손 10억 */
+  var EQUITY_MIN = 1000000000;      /* 자기자본 10억 */
+  var IMPAIR_LIMIT = 50;            /* 자본잠식률 50% */
+
+  function clamp(n, lo, hi) { return Math.min(hi, Math.max(lo, n)); }
+  function clamp01(n) { return Math.min(1, Math.max(0, n)); }
+  function isNum(v) { return typeof v === "number" && isFinite(v); }
+  function safeDiv(a, b) { return (b && isFinite(a) && isFinite(b)) ? a / b : 0; }
+
+  /** 오버행·희석 계산 */
+  function dilutionCalc(inp) {
+    var shares = Math.max(0, inp.shares || 0);
+    var price = Math.max(0, inp.price || 0);
+    var floor = isNum(inp.refixFloor) ? inp.refixFloor : 0.7;
+    var cbBal = Math.max(0, inp.cbBalance || 0);
+    var cbPrice = Math.max(0, inp.cbPrice || 0);
+    var bwBal = Math.max(0, inp.bwBalance || 0);
+    var bwPrice = Math.max(0, inp.bwPrice || 0);
+    var newShares = Math.max(0, inp.newShares || 0);
+    var lockup = Math.max(0, inp.lockupShares || 0);
+
+    var cbShares = safeDiv(cbBal, cbPrice);
+    var cbRefixPrice = cbPrice * floor;
+    var cbRefixShares = safeDiv(cbBal, cbRefixPrice);
+    var bwShares = safeDiv(bwBal, bwPrice);
+
+    var potentialBase = cbShares + bwShares + newShares;
+    var potential = cbRefixShares + bwShares + newShares;
+    var dilutedTotal = shares + potential;
+
+    var dilutionOfCurrent = shares > 0 ? potential / shares * 100 : 0;
+    var dilutionFull = dilutedTotal > 0 ? potential / dilutedTotal * 100 : 0;
+    var fairPrice = dilutedTotal > 0 ? price * shares / dilutedTotal : price;
+    var fairPriceBase = (shares + potentialBase) > 0 ? price * shares / (shares + potentialBase) : price;
+    var lockupRatio = shares > 0 ? lockup / shares * 100 : 0;
+    var lockupOfTotal = dilutedTotal > 0 ? lockup / dilutedTotal * 100 : 0;
+
+    /* 압력 점수: 희석 50%, 보호예수 30%, 리픽싱 민감도 20% */
+    var s1 = clamp01((potential / Math.max(shares, 1)) / 0.30);
+    var s2 = clamp01((lockup / Math.max(shares, 1)) / 0.10);
+    var extra = cbRefixShares - cbShares;
+    var s3 = clamp01(safeDiv(extra, Math.max(cbShares, 1)) / 0.43);
+    var score = Math.round((s1 * 0.5 + s2 * 0.3 + s3 * 0.2) * 100);
+
+    return {
+      shares: shares, price: price, floor: floor,
+      cbShares: cbShares, cbRefixPrice: cbRefixPrice, cbRefixShares: cbRefixShares,
+      bwShares: bwShares, newShares: newShares, lockup: lockup,
+      potential: potential, potentialBase: potentialBase, dilutedTotal: dilutedTotal,
+      dilutionOfCurrent: dilutionOfCurrent, dilutionFull: dilutionFull,
+      fairPrice: fairPrice, fairPriceBase: fairPriceBase,
+      lockupRatio: lockupRatio, lockupOfTotal: lockupOfTotal,
+      lockupValue: lockup * price,
+      refixExtra: extra,
+      score: score,
+      grade: pressureGrade(score)
+    };
+  }
+
+  function pressureGrade(score) {
+    if (score < 20) return { label: "낮음", cls: "ok" };
+    if (score < 40) return { label: "보통", cls: "warn" };
+    if (score < 60) return { label: "높음", cls: "warn" };
+    if (score < 80) return { label: "매우 높음", cls: "danger" };
+    return { label: "경계", cls: "danger" };
+  }
+
+  /** 리픽싱 조정률 시나리오 */
+  function refixScenarios(inp, ratios) {
+    var list = ratios || [1, 0.9, 0.8, 0.7];
+    return list.map(function (r) {
+      var d = dilutionCalc({
+        shares: inp.shares, price: inp.price, cbBalance: inp.cbBalance, cbPrice: inp.cbPrice,
+        refixFloor: r, bwBalance: inp.bwBalance, bwPrice: inp.bwPrice,
+        newShares: inp.newShares, lockupShares: inp.lockupShares
+      });
+      return { ratio: r, price: d.cbRefixPrice, shares: d.cbRefixShares, dilution: d.dilutionOfCurrent, fair: d.fairPrice };
+    });
+  }
+
+  /** 관리종목·상장폐지 진단 */
+  function managementRisk(inp) {
+    var revenue = Math.max(0, inp.revenue || 0);
+    var capital = Math.max(0, inp.capital || 0);
+    var equity = inp.equity || 0;
+    var losses = inp.losses || [0, 0, 0];
+    var equities = inp.equities || [0, 0, 0];
+    var opinion = inp.opinion || "adequate";
+    var avgMcap = Math.max(0, inp.avgMcap || 0);
+    var exempt = !!inp.exempt;
+    var alreadyManaged = !!inp.alreadyManaged;
+
+    var impair = capital > 0 ? (capital - equity) / capital * 100 : 0;
+    var fullImpair = equity <= 0;
+    var mcapBuffer = avgMcap >= 60 * 1000000000;
+
+    var reasons = [];
+    function add(key, label, hit, detail, value, limit, severity) {
+      reasons.push({ key: key, label: label, hit: hit, detail: detail, value: value, limit: limit, severity: severity || 20 });
+    }
+
+    var revHit = revenue < REV_LIMIT && !exempt && !mcapBuffer;
+    add("revenue", "매출액 30억 원 미만", revHit,
+      exempt ? "기술성장기업·이익미실현기업 유예가 적용되어 면제됩니다." :
+        (mcapBuffer ? "일평균 시가총액 600억 원 이상으로 적용에서 제외됩니다." :
+          "2026년 12월 31일까지 최근 사업연도 매출액 기준입니다."),
+      revenue, REV_LIMIT, 20);
+
+    var impairHit = impair >= IMPAIR_LIMIT;
+    add("impair", "자본잠식률 50% 이상", impairHit,
+      fullImpair ? "자기자본이 0 이하로 자본전액잠식 — 형식적 상장폐지 사유입니다." :
+        "자본잠식률 = (자본금 − 자기자본) ÷ 자본금.",
+      impair, IMPAIR_LIMIT, 30);
+
+    var equityHit = equity < EQUITY_MIN;
+    add("equity", "자기자본 10억 원 미만", equityHit,
+      "자본잠식률과 별도로 보는 절대금액 요건입니다.",
+      equity, EQUITY_MIN, 20);
+
+    var hitYears = [];
+    for (var i = 0; i < 3; i++) {
+      var loss = losses[i] || 0;
+      var eq = equities[i] || 0;
+      if (loss >= LOSS_MIN && loss > eq * 0.5) hitYears.push(i);
+    }
+    var lastLoss = (losses[2] || 0) > 0;
+    var lossHit = hitYears.length >= 2 && lastLoss;
+    add("loss", "법차손 3년 중 2년 · 자기자본 50% 초과", lossHit,
+      "10억 원 이상이면서 그 해 말 자기자본의 50%를 넘는 손실이 2개 연도, 최근 연도에도 손실이 있어야 합니다.",
+      hitYears.length, 2, 25);
+
+    var qualified = opinion === "qualified";
+    var fatal = opinion === "adverse" || opinion === "disclaimer";
+    add("opinion", "감사의견 적정 여부", qualified || fatal,
+      fatal ? "부적정·의견거절은 관리종목 지정과 상장폐지 사유에 함께 해당합니다." :
+        (qualified ? "한정의견은 관리종목 지정 사유입니다." : "적정의견입니다."),
+      qualified ? 1 : (fatal ? 2 : 0), 0, fatal ? 45 : 20);
+
+    var score = 0;
+    if (revHit) score += 20;
+    if (impairHit) score += 30;
+    if (fullImpair) score += 30;
+    if (equityHit) score += 20;
+    if (lossHit) score += 25;
+    if (qualified) score += 20;
+    if (fatal) score += 45;
+    if (alreadyManaged) score += 10;
+    score = clamp(Math.round(score), 0, 100);
+
+    var anyHit = reasons.some(function (r) { return r.hit; });
+
+    return {
+      reasons: reasons,
+      score: score,
+      grade: riskGrade(score),
+      impairment: impair,
+      fullImpair: fullImpair,
+      delisting: fullImpair || fatal,
+      hitYears: hitYears,
+      anyHit: anyHit,
+      review: alreadyManaged && anyHit,   /* 실질심사 단계 */
+      mcapBuffer: mcapBuffer,
+      exempt: exempt
+    };
+  }
+
+  function riskGrade(score) {
+    if (score <= 0) return { label: "안정", cls: "ok" };
+    if (score < 25) return { label: "주의", cls: "warn" };
+    if (score < 50) return { label: "경고", cls: "warn" };
+    if (score < 75) return { label: "위험", cls: "danger" };
+    return { label: "퇴출 위험", cls: "danger" };
+  }
+
+  /* ================= 포맷 ================= */
+  function thousands(n) {
+    var s = String(Math.round(n));
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+  function fmt(n) { return isNum(n) ? thousands(n) : "—"; }
+  function won(n) { return fmt(n) + "원"; }
+  function wonShort(n) {
+    if (!isNum(n)) return "—";
+    var a = Math.abs(n);
+    if (a >= 100000000) return (n / 100000000).toFixed(a >= 1000000000 ? 0 : 1) + "억 원";
+    if (a >= 10000) return thousands(n / 10000) + "만 원";
+    return fmt(n) + "원";
+  }
+  function shareShort(n) {
+    if (!isNum(n)) return "—";
+    if (Math.abs(n) >= 100000000) return (n / 100000000).toFixed(2) + "억 주";
+    if (Math.abs(n) >= 10000) return thousands(n / 10000) + "만 주";
+    return thousands(n) + "주";
+  }
+  function pct(n) { return isNum(n) ? n.toFixed(2) + "%" : "—"; }
+  /* CORE:END */
+
+  /* ================= UI ================= */
+  var $ = function (id) { return document.getElementById(id); };
+
+  function readMoney(el) {
+    if (!el) return 0;
+    var raw = String(el.value || "").replace(/[^0-9.-]/g, "");
+    var v = parseFloat(raw);
+    return isFinite(v) ? Math.max(0, Math.round(v)) : 0;
+  }
+  function bindMoney(el) {
+    el.addEventListener("blur", function () {
+      var v = readMoney(el);
+      el.value = v ? thousands(v) : (el.value === "" ? "" : "0");
+    });
+    el.addEventListener("focus", function () {
+      var v = readMoney(el);
+      el.value = v ? String(v) : "";
+    });
+  }
+
+  function readDilution() {
+    return {
+      shares: readMoney($("in-shares")),
+      price: readMoney($("in-price")),
+      cbBalance: readMoney($("in-cb-bal")),
+      cbPrice: readMoney($("in-cb-price")),
+      refixFloor: parseFloat($("sel-refix").value),
+      bwBalance: readMoney($("in-bw-bal")),
+      bwPrice: readMoney($("in-bw-price")),
+      newShares: readMoney($("in-new")),
+      lockupShares: readMoney($("in-lockup"))
+    };
+  }
+
+  function readManage() {
+    return {
+      revenue: readMoney($("in-rev")),
+      avgMcap: readMoney($("in-mcap")),
+      capital: readMoney($("in-capital")),
+      equity: readMoney($("in-equity")),
+      losses: [readMoney($("in-loss1")), readMoney($("in-loss2")), readMoney($("in-loss3"))],
+      equities: [readMoney($("in-eq1")), readMoney($("in-eq2")), readMoney($("in-eq3"))],
+      opinion: $("sel-opinion").value,
+      exempt: $("chk-exempt").checked,
+      alreadyManaged: $("chk-managed").checked
+    };
+  }
+
+  function renderDilution() {
+    var inp = readDilution();
+    var d = dilutionCalc(inp);
+
+    $("out-dilution").textContent = pct(d.dilutionOfCurrent);
+    $("out-dilution-full").textContent = "완전희석 기준 " + pct(d.dilutionFull) + " · 총 " + shareShort(d.dilutedTotal);
+    $("out-pressure-score").innerHTML = "";
+    $("out-pressure-score").appendChild(document.createTextNode(String(d.score)));
+    var sm = document.createElement("small");
+    sm.textContent = "/100";
+    $("out-pressure-score").appendChild(sm);
+    $("out-pressure-grade").textContent = d.grade.label;
+    $("out-pressure-grade").className = d.grade.cls;
+    $("out-pressure-meter").style.width = d.score + "%";
+
+    $("out-potential").textContent = shareShort(d.potential);
+    $("out-potential-base").textContent = shareShort(d.potentialBase);
+    $("out-refix-extra").textContent = "+" + shareShort(d.refixExtra);
+    $("out-fair").textContent = won(d.fairPrice);
+    var gap = d.price > 0 ? (d.fairPrice / d.price - 1) * 100 : 0;
+    $("out-fair-gap").textContent = (gap >= 0 ? "+" : "") + gap.toFixed(2) + "%";
+    $("out-fair-gap").className = gap < 0 ? "down" : "";
+    $("out-lockup-ratio").textContent = pct(d.lockupRatio) + " (발행주식 대비)";
+    $("out-lockup-value").textContent = wonShort(d.lockupValue);
+
+    /* 증권별 표 */
+    var tb = $("out-sec-table");
+    tb.innerHTML = "";
+    var rows = [
+      ["CB (리픽싱 전)", inp.cbBalance, inp.cbPrice, d.cbShares],
+      ["CB (리픽싱 " + Math.round(inp.refixFloor * 100) + "%)", inp.cbBalance, d.cbRefixPrice, d.cbRefixShares],
+      ["BW", inp.bwBalance, inp.bwPrice, d.bwShares],
+      ["유상증자", null, null, d.newShares]
+    ];
+    rows.forEach(function (r) {
+      if (!r[3] && r[0].indexOf("BW") === 0) return;
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td></td><td></td><td></td><td></td>";
+      tr.children[0].textContent = r[0];
+      tr.children[1].textContent = r[1] === null ? "—" : wonShort(r[1]);
+      tr.children[2].textContent = r[2] ? won(r[2]) : "—";
+      tr.children[3].textContent = shareShort(r[3]);
+      tb.appendChild(tr);
+    });
+
+    /* 시나리오 */
+    var scenarios = refixScenarios(inp, [1, 0.9, 0.8, 0.7]);
+    var st = $("out-scenario-table");
+    st.innerHTML = "";
+    scenarios.forEach(function (s) {
+      var tr = document.createElement("tr");
+      if (Math.abs(s.ratio - inp.refixFloor) < 1e-9) tr.className = "is-mark";
+      tr.innerHTML = "<td></td><td></td><td></td><td></td><td></td>";
+      tr.children[0].textContent = Math.round(s.ratio * 100) + "%";
+      tr.children[1].textContent = won(s.price);
+      tr.children[2].textContent = shareShort(s.shares);
+      tr.children[3].textContent = pct(s.dilution);
+      tr.children[4].textContent = won(s.fair);
+      st.appendChild(tr);
+    });
+
+    drawDilutionChart(scenarios, d);
+
+    /* 해석 */
+    var box = $("out-dilution-notes");
+    box.innerHTML = "";
+    var notes = [];
+    notes.push({
+      title: "잠재 물량 " + shareShort(d.potential),
+      desc: "전환·행사가 모두 이뤄지면 발행주식이 " + shareShort(d.dilutedTotal) + "로 늘어납니다.",
+      tag: d.dilutionOfCurrent >= 20 ? "주의" : "참고",
+      cls: d.dilutionOfCurrent >= 20 ? "tag--warn" : "tag--ok"
+    });
+    if (d.refixExtra > 0) {
+      notes.push({
+        title: "리픽싱으로 +" + shareShort(d.refixExtra),
+        desc: "전환가액이 " + won(inp.cbPrice) + "에서 " + won(d.cbRefixPrice) + "까지 내려가면 같은 금액으로 더 많은 주식이 발행됩니다.",
+        tag: "리픽싱",
+        cls: "tag--warn"
+      });
+    }
+    notes.push({
+      title: "희석 후 주당가치 " + won(d.fairPrice),
+      desc: "같은 시가총액을 가정하면 1주 가치는 현재가보다 " + Math.abs((d.fairPrice / (inp.price || 1) - 1) * 100).toFixed(1) + "% 낮아집니다.",
+      tag: "가치",
+      cls: "tag--ok"
+    });
+    if (d.lockup > 0) {
+      notes.push({
+        title: "보호예수 해제 " + shareShort(d.lockup),
+        desc: "발행주식의 " + pct(d.lockupRatio) + ", 시가 " + wonShort(d.lockupValue) + " 규모입니다. 해제일에 매매거래가 몰릴 수 있습니다.",
+        tag: "매물",
+        cls: d.lockupRatio >= 5 ? "tag--danger" : "tag--warn"
+      });
+    }
+    notes.forEach(function (n) {
+      var div = document.createElement("div");
+      div.className = "item";
+      div.innerHTML = '<div class="head"><b></b><span class="tag ' + n.cls + '"></span></div><div class="desc"></div>';
+      div.querySelector("b").textContent = n.title;
+      div.querySelector(".tag").textContent = n.tag;
+      div.querySelector(".desc").textContent = n.desc;
+      box.appendChild(div);
+    });
+  }
+
+  function drawDilutionChart(scenarios, d) {
+    var host = $("chart-dilution");
+    var W = 640, H = 220, padL = 52, padR = 16, padT = 18, padB = 40;
+    var maxV = Math.max.apply(null, scenarios.map(function (s) { return s.dilution; }).concat([1]));
+    var maxY = Math.ceil(maxV / 10) * 10 || 10;
+    var X = function (i) { return padL + (i + 0.5) * ((W - padL - padR) / scenarios.length); };
+    var Y = function (v) { return padT + (1 - v / maxY) * (H - padT - padB); };
+    var grid = "", i;
+    for (i = 0; i <= 4; i++) {
+      var v = maxY * i / 4, y = Y(v);
+      grid += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="currentColor" stroke-opacity="0.12"/>';
+      grid += '<text x="' + (padL - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" font-size="10" fill="currentColor" fill-opacity="0.55">' + v.toFixed(0) + "%</text>";
+    }
+    var bars = "";
+    var bw = Math.min(64, (W - padL - padR) / scenarios.length * 0.55);
+    scenarios.forEach(function (s, idx) {
+      var x = X(idx) - bw / 2, y = Y(s.dilution), h = H - padB - y;
+      var active = Math.abs(s.ratio - d.floor) < 1e-9;
+      bars += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(0, h).toFixed(1) + '" rx="6" fill="' + (active ? "var(--primary)" : "color-mix(in srgb, var(--primary) 32%, transparent)") + '"/>';
+      bars += '<text x="' + X(idx).toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor">' + s.dilution.toFixed(1) + "%</text>";
+      bars += '<text x="' + X(idx).toFixed(1) + '" y="' + (H - 16) + '" text-anchor="middle" font-size="10.5" fill="currentColor" fill-opacity="0.65">' + Math.round(s.ratio * 100) + "%</text>";
+    });
+    host.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="전환가액 조정률별 희석률" preserveAspectRatio="xMidYMid meet">' + grid + bars + "</svg>";
+  }
+
+  function renderManage() {
+    var inp = readManage();
+    var r = managementRisk(inp);
+
+    var st = $("st-manage");
+    st.className = "status " + (r.delisting ? "status--danger" : (r.anyHit ? "status--warn" : "status--ok"));
+    var txt = $("st-manage-text");
+    txt.innerHTML = "";
+    var head = r.delisting ? "상장폐지 사유에 해당합니다" : (r.review ? "상장적격성 실질심사 단계입니다" : (r.anyHit ? "관리종목 지정 사유가 있습니다" : "주요 관리종목 사유에 해당하지 않습니다"));
+    txt.appendChild(document.createTextNode(head));
+    var hitCount = r.reasons.filter(function (x) { return x.hit; }).length;
+    var small = document.createElement("small");
+    small.textContent = hitCount === 0 ? "입력한 지표 기준으로 해당 사유가 없습니다." : (hitCount + "개 사유가 확인되었습니다.");
+    txt.appendChild(small);
+
+    $("out-risk-score").innerHTML = "";
+    $("out-risk-score").appendChild(document.createTextNode(String(r.score)));
+    var sm = document.createElement("small");
+    sm.textContent = "/100";
+    $("out-risk-score").appendChild(sm);
+    $("out-risk-grade").textContent = r.grade.label;
+    $("out-risk-grade").className = r.grade.cls;
+    $("out-risk-meter").style.width = r.score + "%";
+
+    $("out-rev").textContent = wonShort(inp.revenue);
+    $("out-impair").textContent = r.impairment <= 0 ? "잠식 없음" : (r.impairment.toFixed(1) + "%" + (r.fullImpair ? " (전액잠식)" : ""));
+    $("out-equity").textContent = wonShort(inp.equity);
+    $("out-loss-years").textContent = r.hitYears.length + "개 연도";
+    $("out-opinion").textContent = ({ adequate: "적정", qualified: "한정", adverse: "부적정", disclaimer: "의견거절" })[inp.opinion];
+    $("out-delisting").textContent = r.delisting ? "해당" : "미해당";
+    $("out-delisting").className = r.delisting ? "danger" : "ok";
+
+    var box = $("out-risk-items");
+    box.innerHTML = "";
+    r.reasons.forEach(function (x) {
+      var div = document.createElement("div");
+      div.className = "item";
+      div.innerHTML = '<div class="head"><b></b><span class="tag"></span></div><div class="desc"></div>';
+      div.querySelector("b").textContent = x.label;
+      var tag = div.querySelector(".tag");
+      tag.textContent = x.hit ? "해당" : "미해당";
+      tag.className = "tag " + (x.hit ? "tag--danger" : "tag--ok");
+      div.querySelector(".desc").textContent = x.detail;
+      box.appendChild(div);
+    });
+
+    $("out-manage-note").textContent = r.review
+      ? "이미 관리종목인 상태에서 같은 사유가 지속되면 상장적격성 실질심사 대상이 됩니다. 다음 사업연도 개선 여부가 핵심입니다."
+      : (r.mcapBuffer ? "일평균 시가총액 600억 원 이상으로 매출액 요건은 적용되지 않습니다." : "실제 판정은 한국거래소가 감사의견이 적정인 재무제표로 합니다.");
+
+    /* 다음 단계 */
+    var steps = $("out-steps");
+    steps.innerHTML = "";
+    var stageList = [
+      { t: "1단계 · 관리종목 지정", d: "사유가 확인된 날의 다음 날부터 관리종목으로 지정되고 매매거래가 정지될 수 있습니다.", on: r.anyHit },
+      { t: "2단계 · 지정 지속", d: "다음 사업연도에도 같은 사유가 계속되면 상장적격성 실질심사 사유가 발생합니다.", on: r.review },
+      { t: "3단계 · 형식적 상장폐지", d: "자본전액잠식, 부적정·의견거절은 곧바로 형식적 상장폐지 사유입니다.", on: r.delisting }
+    ];
+    stageList.forEach(function (s) {
+      var div = document.createElement("div");
+      div.className = "item";
+      div.innerHTML = '<div class="head"><b></b><span class="tag"></span></div><div class="desc"></div>';
+      div.querySelector("b").textContent = s.t;
+      var tag = div.querySelector(".tag");
+      tag.textContent = s.on ? "진행" : "대기";
+      tag.className = "tag " + (s.on ? "tag--danger" : "");
+      div.querySelector(".desc").textContent = s.d;
+      steps.appendChild(div);
+    });
+  }
+
+  var PRESETS_D = {
+    cb: { shares: 12000000, price: 4500, cbBalance: 20000000000, cbPrice: 5000, floor: 0.7, bwBalance: 0, bwPrice: 0, newShares: 0, lockup: 600000 },
+    mixed: { shares: 8000000, price: 3200, cbBalance: 15000000000, cbPrice: 4000, floor: 0.7, bwBalance: 5000000000, bwPrice: 3500, newShares: 2000000, lockup: 1500000 }
+  };
+  var PRESETS_M = {
+    safe: { revenue: 45000000000, mcap: 0, capital: 5000000000, equity: 30000000000, losses: [0, 0, 0], eqs: [0, 0, 0], opinion: "adequate", exempt: false, managed: false },
+    watch: { revenue: 2500000000, mcap: 0, capital: 5000000000, equity: 3000000000, losses: [1200000000, 300000000, 1500000000], eqs: [5000000000, 4000000000, 3000000000], opinion: "adequate", exempt: false, managed: false },
+    risk: { revenue: 12000000000, mcap: 0, capital: 10000000000, equity: 4000000000, losses: [6000000000, 2000000000, 4000000000], eqs: [10000000000, 8000000000, 4000000000], opinion: "qualified", exempt: false, managed: true }
+  };
+
+  function applyDilutionPreset(key) {
+    var p = PRESETS_D[key];
+    if (!p) return;
+    $("in-shares").value = thousands(p.shares);
+    $("in-price").value = thousands(p.price);
+    $("in-cb-bal").value = thousands(p.cbBalance);
+    $("in-cb-price").value = thousands(p.cbPrice);
+    $("sel-refix").value = String(p.floor);
+    $("in-bw-bal").value = thousands(p.bwBalance);
+    $("in-bw-price").value = thousands(p.bwPrice);
+    $("in-new").value = thousands(p.newShares);
+    $("in-lockup").value = thousands(p.lockup);
+    renderDilution();
+  }
+
+  function applyManagePreset(key) {
+    var p = PRESETS_M[key];
+    if (!p) return;
+    $("in-rev").value = thousands(p.revenue);
+    $("in-mcap").value = thousands(p.mcap);
+    $("in-capital").value = thousands(p.capital);
+    $("in-equity").value = thousands(p.equity);
+    $("in-loss1").value = thousands(p.losses[0]);
+    $("in-loss2").value = thousands(p.losses[1]);
+    $("in-loss3").value = thousands(p.losses[2]);
+    $("in-eq1").value = thousands(p.eqs[0]);
+    $("in-eq2").value = thousands(p.eqs[1]);
+    $("in-eq3").value = thousands(p.eqs[2]);
+    $("sel-opinion").value = p.opinion;
+    $("chk-exempt").checked = p.exempt;
+    $("chk-managed").checked = p.managed;
+    renderManage();
+  }
+
+  function initTabs() {
+    var tabs = document.querySelectorAll('[role="tab"]');
+    tabs.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        tabs.forEach(function (b) {
+          b.setAttribute("aria-selected", b === btn ? "true" : "false");
+          var panel = document.getElementById(b.getAttribute("aria-controls"));
+          if (panel) panel.classList.toggle("is-active", b === btn);
+        });
+        if (btn.id === "tab-dilution") renderDilution();
+      });
+      btn.addEventListener("keydown", function (e) {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        var list = Array.prototype.slice.call(tabs);
+        var i = list.indexOf(btn);
+        var next = list[(i + (e.key === "ArrowRight" ? 1 : list.length - 1)) % list.length];
+        next.focus();
+        next.click();
+      });
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    ["in-shares", "in-price", "in-cb-bal", "in-cb-price", "in-bw-bal", "in-bw-price", "in-new", "in-lockup",
+      "in-rev", "in-mcap", "in-capital", "in-equity", "in-loss1", "in-loss2", "in-loss3", "in-eq1", "in-eq2", "in-eq3"
+    ].forEach(function (id) {
+      var el = $(id);
+      if (!el) return;
+      bindMoney(el);
+      var isManage = ["in-rev", "in-mcap", "in-capital", "in-equity", "in-loss1", "in-loss2", "in-loss3", "in-eq1", "in-eq2", "in-eq3"].indexOf(id) >= 0;
+      el.addEventListener("input", isManage ? renderManage : renderDilution);
+    });
+    $("sel-refix").addEventListener("change", renderDilution);
+    $("sel-opinion").addEventListener("change", renderManage);
+    ["chk-exempt", "chk-managed"].forEach(function (id) { $(id).addEventListener("change", renderManage); });
+    document.querySelectorAll("[data-preset]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var key = b.getAttribute("data-preset");
+        if (key === "cb" || key === "mixed") applyDilutionPreset(key);
+        else applyManagePreset(key);
+      });
+    });
+    initTabs();
+    renderDilution();
+    renderManage();
+  });
+})();
+</script>
+
+</body>
+</html>
