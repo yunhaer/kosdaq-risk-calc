@@ -2,8 +2,8 @@
 
 CB·BW·유증 잠재 물량의 희석률과 보호예수 해제 압력, 관리종목·상장폐지 요건을 2026년 기준으로 자가진단합니다.
 
-- 라이브: https://yunhaer.github.io/kosdaq-risk-calc/
-- 개인정보처리방침: https://yunhaer.github.io/kosdaq-risk-calc/privacy.html
+- 라이브: https://yunhaer.com/kosdaq-risk-calc/
+- 개인정보처리방침: https://yunhaer.com/kosdaq-risk-calc/privacy.html
 
 ## 기능
 - CB·BW·유상증자 잠재 신주수와 총 희석률 계산
@@ -23,4 +23,4 @@ CB·BW·유증 잠재 물량의 희석률과 보호예수 해제 압력, 관리�
 ## 면책
 참고용 계산기이며 투자 권유가 아닙니다. 관리종목·상장폐지 판정은 한국거래소의 확인된 재무제표와 규정에 따르며, 투자 판단과 그 결과의 책임은 투자자 본인에게 있습니다.
 
-문의: iamkimuk@gmail.com
+문의: contact@yunhaer.com
