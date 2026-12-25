@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>코스닥 오버행·보호예수·관리종목 리스크 계산기 (2026 기준)</title>
-<meta name="description" content="CB·BW·유상증자 잠재 물량과 리픽싱 최저한도(70%)를 반영한 총 희석률·희석 후 주당가치, 보호예수 해제 물량의 매물 출회 압력 등급, 그리고 매출액 30억·자본잠식 50%·법차손 등 코스닥 관리종목·상장폐지 자가진단을 한 화면에서 계산합니다.">
+<meta name="description" content="CB·BW·유상증자 잠재 물량과 리픽싱 최저한도(70%)를 반영한 총 희석률·희석 후 주당가치, 보호예수 해제 물량의 매물 출회 압력 등급, 그리고 매출액 30억·자본잠식 50%·법차손·감사의견·시가총액·주가 등 코스닥 관리종목·상장폐지 자가진단을 한 화면에서 계산합니다.">
 <meta name="keywords" content="코스닥 관리종목,오버행,희석률 계산,리픽싱,CB 전환가액,보호예수 해제,자본잠식,법인세비용차감전계속사업손실,상장폐지 사유,매출액 30억,코스닥 리스크">
 <meta name="author" content="코스닥 리스크 계산기">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -18,7 +18,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="코스닥 리스크 계산기">
 <meta property="og:title" content="코스닥 오버행·보호예수·관리종목 리스크 계산기">
-<meta property="og:description" content="CB·BW·유증 잠재 물량의 희석률과 보호예수 해제 압력, 관리종목·상장폐지 요건을 2026년 기준으로 자가진단합니다.">
+<meta property="og:description" content="CB·BW·유증 잠재 물량의 희석률과 보호예수 해제 압력, 관리종목·상장폐지 요건을 2026년 12월 현행 기준으로 자가진단합니다.">
 <meta property="og:image" content="https://yunhaer.com/kosdaq-risk-calc/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -27,7 +27,7 @@
 <meta property="og:url" content="https://yunhaer.com/kosdaq-risk-calc/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="코스닥 오버행·보호예수·관리종목 리스크 계산기">
-<meta name="twitter:description" content="CB·BW·유증 잠재 물량의 희석률과 보호예수 해제 압력, 관리종목·상장폐지 요건을 2026년 기준으로 자가진단합니다.">
+<meta name="twitter:description" content="CB·BW·유증 잠재 물량의 희석률과 보호예수 해제 압력, 관리종목·상장폐지 요건을 2026년 12월 현행 기준으로 자가진단합니다.">
 <meta name="twitter:image" content="https://yunhaer.com/kosdaq-risk-calc/og-image.png">
 
 <script type="application/ld+json">
@@ -41,7 +41,7 @@
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "All",
       "inLanguage": "ko",
-      "description": "CB·BW·유상증자 잠재 물량과 리픽싱 최저한도(70%)를 반영한 총 희석률·희석 후 주당가치, 보호예수 해제 물량의 매물 출회 압력 등급, 그리고 매출액 30억·자본잠식 50%·법차손 등 코스닥 관리종목·상장폐지 자가진단을 한 화면에서 계산합니다.",
+      "description": "CB·BW·유상증자 잠재 물량과 리픽싱 최저한도(70%)를 반영한 총 희석률·희석 후 주당가치, 보호예수 해제 물량의 매물 출회 압력 등급, 그리고 매출액 30억·자본잠식 50%·법차손·감사의견·시가총액·주가 등 코스닥 관리종목·상장폐지 자가진단을 한 화면에서 계산합니다.",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -51,7 +51,7 @@
         "CB·BW·유상증자 잠재 신주수와 총 희석률 계산",
         "리픽싱 최저한도(70%) 적용 시 추가 물량 시나리오",
         "희석 반영 주당 가치와 단기 매물 출회 압력 등급",
-        "매출액·자본잠식·자기자본·법차손·감사의견 체크리스트",
+        "매출액·자본잠식·자기자본·법차손·감사의견·시총·주가 체크리스트",
         "관리종목 지정부터 상장폐지까지 단계별 리스크 점수"
       ],
       "isAccessibleForFree": true
@@ -80,7 +80,7 @@
           "name": "자본잠식률 50%는 어떻게 계산하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "(자본금 − 자기자본) ÷ 자본금입니다. 자본금 50억 원, 자기자본 20억 원이면 (50−20)÷50 = 60%입니다. 자기자본이 0 이하이면 전액잠식으로 형식적 상장폐지 사유가 됩니다."
+            "text": "(자본금 − 자기자본) ÷ 자본금입니다. 자본금 50억 원, 자기자본 20억 원이면 (50−20)÷50 = 60%입니다. 자기자본이 0 이하이면 자본전액잠식으로, 사업연도 말 기준이면 형식적 상장폐지 사유, 반기 말 기준이면 상장적격성 실질심사 사유(2026년 6월 1일 시행)가 됩니다."
           }
         },
         {
@@ -96,7 +96,7 @@
           "name": "계산 결과가 실제 지정과 다른 이유는?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "실제 판정은 한국거래소가 감사의견이 적정인 재무제표로 하며, 연결·별도 기준 구분, 비지배지분 제외, 기술성장기업 유예, 시가총액 완충, 리픽싱 평가손실 조정 등이 적용됩니다. 이 계산기는 주요 요건만 단순화해 자가진단용으로 제공합니다."
+            "text": "실제 판정은 한국거래소가 공시된 재무제표와 규정으로 하며, 연결·별도 기준 구분, 비지배지분 제외, 기술성장기업·이익미실현기업 유예, 리픽싱 평가손실 조정 등이 적용됩니다. 시가총액·주가 미달의 회복기간(2026년 현행 90거래일, 2027년 1월 1일부터 120거래일)과 회복요건은 체크박스로 단순화했습니다. 이 계산기는 주요 요건만 단순화해 자가진단용으로 제공합니다."
           }
         },
         {
@@ -120,7 +120,23 @@
           "name": "일평균 시가총액 600억 원 기준은 무엇인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "최근 사업연도 일평균 시가총액이 600억 원 이상이면 매출액 미달에 따른 관리종목 지정과 실질심사 사유에서 제외됩니다(2027년 1월 1일부터 모든 상장법인으로 확대). 시가총액 입력란에 값을 넣으면 이 완충이 자동으로 반영됩니다."
+            "text": "2027년 1월 1일부터 최근 사업연도 일평균 시가총액이 600억 원 이상이면 매출액 미달에 따른 관리종목 지정과 실질심사 사유에서 제외됩니다. 12월 결산법인은 2027년 3월 제출하는 2026사업연도 감사보고서부터 적용되며, 2026년 감사보고서까지는 이 완충이 적용되지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "감사의견 '한정'은 관리종목이나 상장폐지 사유인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "감사범위 제한에 따른 한정의견은 부적정·의견거절과 함께 형식적 상장폐지 사유입니다(코스닥시장 상장규정 제54조제1항제1호). 한정의견이 곧 관리종목 지정 사유가 되는 것은 아닙니다. 1년차에는 이의신청으로 개선기간을 받을 수 있지만, 해소하지 못한 상태에서 2년 연속 감사의견 미달이면 이의신청 없이 즉시 상장폐지됩니다(제54조제1항제1호의2, 2025년 7월 10일 시행). 감사범위 제한이 아닌 한정의견은 감사인 의견 미달에 해당하지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "시가총액·주가(동전주) 미달은 언제 상장폐지되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "보통주 시가총액이 200억 원 미만이거나 종가가 1,000원 미만인 상태가 30거래일 연속되면 관리종목으로 지정됩니다. 지정 후 90거래일 이내에 45거래일 연속 기준 이상을 회복하지 못하면 형식적 상장폐지 사유입니다(2026년 12월 현행). 시가총액 기준은 2028년 1월 1일부터 300억 원으로 오르고, 2027년 1월 1일부터는 시가총액 미달일이라도 최근 사업연도 법인세비용차감전계속사업이익이 10억 원 이상이면 산정에서 제외되며 회복기간은 120거래일·회복요건은 10거래일 연속 및 누적 30거래일로 완화됩니다(주가 미달에는 이익 요건 예외가 없습니다)."
           }
         }
       ]
@@ -638,14 +654,14 @@
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="./"><span class="mark" aria-hidden="true">📉</span>코스닥 리스크 계산기</a>
-    <span class="header-note">2026년 기준 · 서버 전송 없음</span>
+    <span class="header-note">2026.12.25 기준 · 서버 전송 없음</span>
   </div>
 </header>
 
 <main class="wrap" id="calc">
   <section class="hero">
     <h1>오버행·희석부터 <span class="accent">관리종목 탈락</span>까지 한 번에</h1>
-    <p>CB·BW·유상증자 잠재 물량의 희석률과 보호예수 해제 압력, 그리고 매출액·자본잠식·법차손 기준의 관리종목 리스크를 2026년 규정으로 자가진단합니다.</p>
+    <p>CB·BW·유상증자 잠재 물량의 희석률과 보호예수 해제 압력, 그리고 매출액·자본잠식·법차손·감사의견·시가총액·주가 기준의 관리종목·상장폐지 리스크를 2026년 12월 현행 규정으로 자가진단합니다.</p>
     <ul class="badges">
       <li>✅ 리픽싱 최저한도 반영</li>
       <li>✅ 보호예수 해제 물량</li>
@@ -808,7 +824,7 @@
     <div class="calc">
       <div class="card">
         <h2><span class="num">1</span>재무 지표 입력</h2>
-        <p class="sub">최근 사업연도(2026년 3월 제출 감사보고서) 기준으로 넣어 주세요.</p>
+        <p class="sub">최근 사업연도(2026년 3월 제출 감사보고서) 기준으로 넣어 주세요. 시장 지표는 최근 거래일 기준입니다.</p>
 
         <div class="presets" id="presets-manage" role="group" aria-label="예시 불러오기">
           <button type="button" data-preset="safe">건전한 기업</button>
@@ -818,12 +834,12 @@
 
         <div class="fields fields--2">
           <label class="field">
-            <span class="field-label">최근 사업연도 매출액 <span class="hint">별도 기준</span></span>
+            <span class="field-label">최근 사업연도 매출액 <span class="hint">별도 · 감사보고서 제출시점 기준</span></span>
             <span class="input-wrap"><input id="in-rev" data-num inputmode="numeric" value="45000000000" autocomplete="off"><span class="unit">원</span></span>
           </label>
           <label class="field">
-            <span class="field-label">최근 일평균 시가총액 <span class="hint">선택 · 600억 이상이면 완충</span></span>
-            <span class="input-wrap"><input id="in-mcap" data-num inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></span>
+            <span class="field-label">최근 일평균 시가총액 <span class="hint">선택 · 2027.1.1부터 600억 이상 완충</span></span>
+            <span class="input-wrap"><input id="in-avgmcap" data-num inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></span>
           </label>
           <label class="field">
             <span class="field-label">자본금</span>
@@ -868,17 +884,54 @@
 
         <div class="fields" style="margin-top:14px;">
           <label class="field">
-            <span class="field-label">감사의견</span>
+            <span class="field-label">감사의견 <span class="hint">감사범위 제한에 따른 한정이면 상장폐지 사유</span></span>
             <select id="sel-opinion">
               <option value="adequate" selected>적정</option>
-              <option value="qualified">한정</option>
+              <option value="qualified_scope">한정 (감사범위 제한)</option>
+              <option value="qualified_other">한정 (그 밖의 사유)</option>
               <option value="adverse">부적정</option>
               <option value="disclaimer">의견거절</option>
             </select>
           </label>
         </div>
 
+        <h3 style="font-size:.86rem;margin:18px 0 8px;letter-spacing:-.02em;">시장 지표 <span style="font-weight:500;color:var(--muted);font-size:.74rem;">선택</span></h3>
+        <div class="fields fields--2">
+          <label class="field">
+            <span class="field-label">최근 시가총액 <span class="hint">보통주</span></span>
+            <span class="input-wrap"><input id="in-mktcap" data-num inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></span>
+          </label>
+          <label class="field">
+            <span class="field-label">최근 종가</span>
+            <span class="input-wrap"><input id="in-lastprice" data-num inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></span>
+          </label>
+        </div>
+
         <div class="fields" style="margin-top:12px;gap:8px;">
+          <label class="check">
+            <input type="checkbox" id="chk-mcap-low">
+            <span>시가총액 30거래일 연속 200억 원 미만
+              <small>관리종목 사유. 지정 후 90거래일 이내 45거래일 연속 회복하지 못하면 형식적 상장폐지. 2028년 1월 1일부터 300억 원 기준.</small>
+            </span>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="chk-price-low">
+            <span>종가 1,000원 미만 30거래일 연속 (동전주)
+              <small>관리종목 사유(2026.7.1 시행). 90거래일 이내 45거래일 연속 회복하지 못하거나 주식병합·감자로 우회하면 형식적 상장폐지.</small>
+            </span>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="chk-half-full">
+            <span>최근 반기 말 자본전액잠식
+              <small>상장적격성 실질심사 사유(2026.6.1 시행, 2026년 상반기 반기보고서부터).</small>
+            </span>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="chk-opinion-prior">
+            <span>전년도 감사의견 미달 사유를 해소하지 못함
+              <small>2년 연속 감사의견 미달이면 이의신청 없이 즉시 상장폐지(2025.7.10 시행).</small>
+            </span>
+          </label>
           <label class="check">
             <input type="checkbox" id="chk-exempt">
             <span>기술성장기업·이익미실현기업 유예 적용
@@ -918,6 +971,8 @@
           <div class="row"><dt class="k">자기자본</dt><dd class="v" id="out-equity">—</dd></div>
           <div class="row"><dt class="k">법차손 요건 충족 연도</dt><dd class="v" id="out-loss-years">—</dd></div>
           <div class="row"><dt class="k">감사의견</dt><dd class="v" id="out-opinion">—</dd></div>
+          <div class="row"><dt class="k">시가총액</dt><dd class="v" id="out-mcap">—</dd></div>
+          <div class="row"><dt class="k">주가</dt><dd class="v" id="out-price">—</dd></div>
           <div class="row row--hl"><dt class="k">상장폐지 사유 해당</dt><dd class="v" id="out-delisting">—</dd></div>
         </dl>
 
@@ -937,34 +992,64 @@
   <section class="panel" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" tabindex="0">
     <div class="card">
       <div class="prose" style="margin-top:0;">
-        <h2>2026년 코스닥 기준</h2>
+        <h2>2026년 12월 25일 현행 코스닥 기준</h2>
+        <p style="font-size:.82rem;color:var(--muted);margin:0 0 10px;">코스닥시장 상장규정(2026년 9월 23일 시행) 기준입니다. 2027년 1월 1일 시행 개정 내용은 아래에 따로 적었습니다.</p>
         <div class="table-wrap" style="margin-top:8px;">
           <table>
-            <caption>관리종목 · 상장폐지 요건 (코스닥시장 상장규정 제53조)</caption>
-            <thead><tr><th scope="col">구분</th><th scope="col">관리종목</th><th scope="col">그다음 단계</th></tr></thead>
+            <caption>관리종목 · 상장폐지 요건 (코스닥시장 상장규정 제53조·제54조·제56조)</caption>
+            <thead><tr><th scope="col">구분</th><th scope="col">관리종목 지정</th><th scope="col">그다음 단계</th></tr></thead>
             <tbody>
-              <tr><td>매출액</td><td class="wrap-cell">최근 사업연도 30억 원 미만 (2026년 12월 31일까지)</td><td class="wrap-cell">다음 해에도 미달 → 상장적격성 실질심사</td></tr>
+              <tr><td>매출액</td><td class="wrap-cell">최근 사업연도 30억 원 미만 (감사보고서 제출시점 2026년 12월 31일까지)</td><td class="wrap-cell">다음 해에도 미달 → 상장적격성 실질심사</td></tr>
               <tr><td>법차손</td><td class="wrap-cell">최근 3년 중 2년 각각 10억 원 이상 &amp; 자기자본 50% 초과, 최근 연도에도 손실</td><td class="wrap-cell">다음 해 지속 → 실질심사</td></tr>
-              <tr><td>자본잠식</td><td class="wrap-cell">자본잠식률 50% 이상</td><td class="wrap-cell">전액잠식 → 형식적 상장폐지</td></tr>
+              <tr><td>자본잠식</td><td class="wrap-cell">자본잠식률 50% 이상</td><td class="wrap-cell">다음 해 지속 → 실질심사 · 사업연도 말 자본전액잠식 → 형식적 상장폐지 · 반기 말 자본전액잠식 → 실질심사</td></tr>
               <tr><td>자기자본</td><td class="wrap-cell">10억 원 미만</td><td class="wrap-cell">다음 해 지속 → 실질심사</td></tr>
-              <tr><td>감사의견</td><td class="wrap-cell">한정 · 부적정 · 의견거절</td><td class="wrap-cell">부적정·의견거절 → 상장폐지 사유</td></tr>
+              <tr><td>시가총액</td><td class="wrap-cell">보통주 시가총액 200억 원 미만 30거래일 연속</td><td class="wrap-cell">지정 후 90거래일 이내 45거래일 연속 회복 실패 → 형식적 상장폐지</td></tr>
+              <tr><td>주가(동전주)</td><td class="wrap-cell">종가 1,000원 미만 30거래일 연속</td><td class="wrap-cell">지정 후 90거래일 이내 45거래일 연속 회복 실패 또는 주식병합·감자 우회 → 형식적 상장폐지</td></tr>
+              <tr><td>감사의견</td><td class="wrap-cell">— (형식적 상장폐지 사유 발생 시 관리종목 지정)</td><td class="wrap-cell">부적정·의견거절·감사범위 제한에 따른 한정 → 형식적 상장폐지 (1년차 이의신청 가능 · 2년 연속이면 이의신청 없이 즉시)</td></tr>
             </tbody>
           </table>
         </div>
 
-        <h3>매출액 기준은 단계적으로 오릅니다</h3>
+        <h3>감사의견 — 한정도 감사범위 제한이면 형식적 상장폐지 사유</h3>
+        <ul>
+          <li>최근 사업연도 감사의견이 <strong>부적정·의견거절·감사범위 제한에 따른 한정</strong>이면 형식적 상장폐지 사유입니다(제54조제1항제1호).</li>
+          <li>1년차에는 이의신청으로 개선기간을 받을 수 있지만, 해소하지 못한 상태에서 <strong>2년 연속 감사의견 미달</strong>이면 이의신청 없이 즉시 상장폐지됩니다(제54조제1항제1호의2, 2025년 7월 10일 시행). 회생·워크아웃 기업은 심의를 거쳐 최대 1년 유예될 수 있습니다.</li>
+          <li>감사범위 제한이 아닌 한정의견은 감사인 의견 미달에 해당하지 않습니다. 한정의견이 곧 관리종목 지정 사유가 되는 것은 아닙니다.</li>
+        </ul>
+
+        <h3>자본전액잠식 — 사업연도 말과 반기 말의 결과가 다릅니다</h3>
+        <ul>
+          <li><strong>사업연도 말</strong> 자기자본이 0 이하이면 형식적 상장폐지 사유입니다(제54조제1항제6호). 사업보고서 법정 제출기한까지 해소되었음을 증명하는 재무제표와 적정 감사보고서를 제출하면 제외됩니다.</li>
+          <li><strong>반기 말</strong> 자기자본이 0 이하이면 상장적격성 실질심사 사유입니다(제56조제1항제17호의2, 2026년 6월 1일 시행). 2026년 상반기 반기보고서부터 적용됩니다.</li>
+        </ul>
+
+        <h3>시가총액 기준은 단계적으로 오릅니다</h3>
         <div class="table-wrap">
           <table>
-            <thead><tr><th scope="col">적용 기간</th><th scope="col">기준</th></tr></thead>
+            <thead><tr><th scope="col">적용 기간</th><th scope="col">시가총액 기준</th></tr></thead>
             <tbody>
-              <tr><td>2026년 12월 31일까지</td><td>30억 원</td></tr>
+              <tr><td>2026년 1월 1일 ~ 6월 30일</td><td>150억 원</td></tr>
+              <tr><td>2026년 7월 1일 ~ 2027년 12월 31일 (현행)</td><td>200억 원</td></tr>
+              <tr><td>2028년 1월 1일 이후</td><td>300억 원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>주가(동전주) 1,000원 미만 요건은 2026년 7월 1일부터 시행됐습니다. 2026년 9월 23일 개정으로 300억 원 상향이 2027년 7월 1일로 유예됐다가, 2026년 12월 16일 개정(제2524호, 2027년 1월 1일 시행)으로 2028년 1월 1일부터로 다시 조정됐습니다.</p>
+        <p><strong>2027년 1월 1일부터</strong> 시가총액·주가 미달 제도가 이렇게 바뀝니다: ① 시가총액 미달일이라도 최근 사업연도 법인세비용차감전계속사업이익이 10억 원 이상이면 그 날은 연속 30일 산정에서 제외(주가 미달은 예외 없음) ② 회복기간 90거래일 → 120거래일 ③ 회복요건 45거래일 연속 → 10거래일 연속 &amp; 누적 30거래일 ④ 상장폐지 사유에 이의신청(개선기간) 허용 ⑤ 시행 전 미달 일수는 시행일부터 다시 산정.</p>
+
+        <h3>매출액 기준은 단계적으로 오릅니다 (감사보고서 제출 시점 기준)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">감사보고서 제출 시점</th><th scope="col">기준</th></tr></thead>
+            <tbody>
+              <tr><td>2026년 12월 31일까지 (현행)</td><td>30억 원</td></tr>
               <tr><td>2027년</td><td>50억 원</td></tr>
               <tr><td>2028년</td><td>75억 원</td></tr>
               <tr><td>2029년 이후</td><td>100억 원</td></tr>
             </tbody>
           </table>
         </div>
-        <p>최근 사업연도 일평균 시가총액 600억 원 이상이면 매출액 미달에 따른 관리종목 지정과 실질심사 사유에서 제외됩니다(2027년 1월 1일부터 모든 상장법인으로 확대).</p>
+        <p>12월 결산법인은 2027년 3월 제출하는 2026사업연도 감사보고서부터 50억 원이 적용됩니다. 2027년 1월 1일부터는 최근 사업연도 일평균 시가총액이 600억 원 이상이면 매출액 미달에 따른 관리종목 지정과 실질심사 사유에서 제외됩니다.</p>
 
         <h3>계산 공식</h3>
         <span class="formula">잠재 신주수 = CB 잔액 ÷ 전환가액 + BW 잔액 ÷ 행사가액 + 유상증자 신주수</span>
@@ -984,7 +1069,7 @@
         </details>
         <details>
           <summary>자본잠식률 50%는 어떻게 계산하나요?</summary>
-          <div class="body"><p>(자본금 − 자기자본) ÷ 자본금입니다. 자본금 50억 원, 자기자본 20억 원이면 (50−20)÷50 = 60%입니다. 자기자본이 0 이하이면 전액잠식으로 형식적 상장폐지 사유가 됩니다.</p></div>
+          <div class="body"><p>(자본금 − 자기자본) ÷ 자본금입니다. 자본금 50억 원, 자기자본 20억 원이면 (50−20)÷50 = 60%입니다. 자기자본이 0 이하이면 자본전액잠식으로, 사업연도 말 기준이면 형식적 상장폐지 사유, 반기 말 기준이면 상장적격성 실질심사 사유(2026년 6월 1일 시행)가 됩니다.</p></div>
         </details>
         <details>
           <summary>법차손 요건은 왜 3년 중 2년인가요?</summary>
@@ -992,7 +1077,7 @@
         </details>
         <details>
           <summary>계산 결과가 실제 지정과 다른 이유는?</summary>
-          <div class="body"><p>실제 판정은 한국거래소가 감사의견이 적정인 재무제표로 하며, 연결·별도 기준 구분, 비지배지분 제외, 기술성장기업 유예, 시가총액 완충, 리픽싱 평가손실 조정 등이 적용됩니다. 이 계산기는 주요 요건만 단순화해 자가진단용으로 제공합니다.</p></div>
+          <div class="body"><p>실제 판정은 한국거래소가 공시된 재무제표와 규정으로 하며, 연결·별도 기준 구분, 비지배지분 제외, 기술성장기업·이익미실현기업 유예, 리픽싱 평가손실 조정 등이 적용됩니다. 시가총액·주가 미달의 회복기간(2026년 현행 90거래일, 2027년 1월 1일부터 120거래일)과 회복요건은 체크박스로 단순화했습니다. 이 계산기는 주요 요건만 단순화해 자가진단용으로 제공합니다.</p></div>
         </details>
         <details>
           <summary>보호예수 해제 예정 주식 수는 어디서 확인하나요?</summary>
@@ -1004,7 +1089,15 @@
         </details>
         <details>
           <summary>일평균 시가총액 600억 원 기준은 무엇인가요?</summary>
-          <div class="body"><p>최근 사업연도 일평균 시가총액이 600억 원 이상이면 매출액 미달에 따른 관리종목 지정과 실질심사 사유에서 제외됩니다(2027년 1월 1일부터 모든 상장법인으로 확대). 시가총액 입력란에 값을 넣으면 이 완충이 자동으로 반영됩니다.</p></div>
+          <div class="body"><p>2027년 1월 1일부터 최근 사업연도 일평균 시가총액이 600억 원 이상이면 매출액 미달에 따른 관리종목 지정과 실질심사 사유에서 제외됩니다. 12월 결산법인은 2027년 3월 제출하는 2026사업연도 감사보고서부터 적용되며, 2026년 감사보고서까지는 이 완충이 적용되지 않습니다.</p></div>
+        </details>
+        <details>
+          <summary>감사의견 '한정'은 관리종목이나 상장폐지 사유인가요?</summary>
+          <div class="body"><p>감사범위 제한에 따른 한정의견은 부적정·의견거절과 함께 형식적 상장폐지 사유입니다(코스닥시장 상장규정 제54조제1항제1호). 한정의견이 곧 관리종목 지정 사유가 되는 것은 아닙니다. 1년차에는 이의신청으로 개선기간을 받을 수 있지만, 해소하지 못한 상태에서 2년 연속 감사의견 미달이면 이의신청 없이 즉시 상장폐지됩니다(제54조제1항제1호의2, 2025년 7월 10일 시행). 감사범위 제한이 아닌 한정의견은 감사인 의견 미달에 해당하지 않습니다.</p></div>
+        </details>
+        <details>
+          <summary>시가총액·주가(동전주) 미달은 언제 상장폐지되나요?</summary>
+          <div class="body"><p>보통주 시가총액이 200억 원 미만이거나 종가가 1,000원 미만인 상태가 30거래일 연속되면 관리종목으로 지정됩니다. 지정 후 90거래일 이내에 45거래일 연속 기준 이상을 회복하지 못하면 형식적 상장폐지 사유입니다(2026년 12월 현행). 시가총액 기준은 2028년 1월 1일부터 300억 원으로 오르고, 2027년 1월 1일부터는 시가총액 미달일이라도 최근 사업연도 법인세비용차감전계속사업이익이 10억 원 이상이면 산정에서 제외되며 회복기간은 120거래일·회복요건은 10거래일 연속 및 누적 30거래일로 완화됩니다(주가 미달에는 이익 요건 예외가 없습니다).</p></div>
         </details>
 
         <h2 style="margin-top:22px;">한계와 면책</h2>
@@ -1027,7 +1120,7 @@
       <li><strong>발행 정보</strong> — DART 사업보고서·분기보고서의 '주식의 총수'(발행주식수), 현재 주가, '전환사채 미상환 잔액'과 전환가액, 리픽싱 최저한도(계약 조건, 보통 70%)를 넣습니다.</li>
       <li><strong>유상증자 · 보호예수</strong> — 확정된 유상증자 신주 수와 보호예수 해제 예정 주식 수를 넣습니다. 유상증자 신주는 희석 계산에, 보호예수 물량은 매물 압력 점수에 반영됩니다.</li>
       <li><strong>결과 해석</strong> — 총 잠재 희석률(기존 대비·완전희석), 희석 반영 주당가치, 단기 매물 출회 압력 등급을 봅니다.</li>
-      <li><strong>관리종목 탭</strong> — 최근 사업연도 매출액·자본금·자기자본·3년 법차손·감사의견을 넣어 관리종목·상장폐지 리스크를 자가진단합니다.</li>
+      <li><strong>관리종목 탭</strong> — 최근 사업연도 매출액·자본금·자기자본·3년 법차손·감사의견·시총·주가를 넣어 관리종목·상장폐지 리스크를 자가진단합니다.</li>
     </ol>
 
     <h3>예시 — CB 100억 원 · 전환가 2,500원 · 리픽싱 70%</h3>
@@ -1050,7 +1143,8 @@
 
     <h3>예시 — 관리종목 자가진단</h3>
     <p>최근 사업연도 매출액 25억 원, 자본금 50억 원, 자기자본 20억 원이라면 자본잠식률은 (50−20) ÷ 50 = 60%로 자본잠식률 50% 이상에 해당하고, 매출액도 30억 원 미만입니다. 감사의견이 '적정'이어도 이 두 가지만으로 관리종목 사유가 됩니다(리스크 점수 50점 · 위험).</p>
-    <p>반대로 매출액 45억 원, 자본금 50억 원·자기자본 35억 원(자본잠식률 30%), 감사의견 '한정'이라면 매출액·자본잠식 기준은 피하지만 감사의견이 관리종목 사유가 됩니다(리스크 점수 20점 · 주의).</p>
+    <p>반대로 매출액 45억 원, 자본금 50억 원·자기자본 35억 원(자본잠식률 30%), 감사의견 '적정'이라면 매출·자본잠식·자기자본·법차손 기준을 모두 피합니다(리스크 점수 0점 · 안정).</p>
+    <p>같은 재무 상태에서 감사의견이 '한정(감사범위 제한)'이면 매출·자본잠식 기준을 충족해도 형식적 상장폐지 사유에 해당합니다(리스크 점수 45점 · 경고). 1년차에는 이의신청으로 개선기간을 받을 수 있고, 2년 연속이면 이의신청 없이 즉시 상장폐지됩니다.</p>
 
     <h3>공시에서 확인할 항목과 찾는 곳</h3>
     <div class="table-wrap">
@@ -1075,12 +1169,14 @@
       <li><strong>완전희석</strong> — 잠재 신주까지 모두 발행된 것으로 가정한 주식 수. 완전희석 희석률 = 잠재 신주수 ÷ (기존 + 잠재).</li>
       <li><strong>법차손</strong> — 법인세비용차감전계속사업손실. 최근 3년 중 2년 이상 10억 원 이상이면서 자기자본의 50%를 넘고 최근 연도에도 손실이면 관리종목 사유가 됩니다.</li>
       <li><strong>보호예수</strong> — 일정 기간 주식을 팔 수 없도록 묶어 두는 의무보유. 해제일이 다가오면 매물 압력이 커집니다.</li>
+      <li><strong>동전주</strong> — 종가가 1,000원 미만인 주식. 30거래일 연속 1,000원 미만이면 관리종목으로 지정되고, 지정 후 회복하지 못하면 형식적 상장폐지 대상이 됩니다(2026년 7월 1일 시행).</li>
     </ul>
 
     <h3>이 계산기에 담기지 않은 것</h3>
     <ul>
       <li>연결·별도 재무제표 차이, 비지배지분, 감사의견에 따른 실제 판정은 한국거래소가 합니다.</li>
-      <li>기술성장기업·이익미실현기업 유예는 체크박스로, 일평균 시가총액 600억 원 이상 예외는 시가총액 입력으로 반영됩니다. 세부 적용 범위는 거래소 안내와 공시로 확인하세요.</li>
+      <li>기술성장기업·이익미실현기업 유예는 체크박스로 반영됩니다. 일평균 시가총액 600억 원 이상 매출액 완충은 2027년 1월 1일부터 적용되어 현행 계산에는 반영되지 않습니다. 세부 적용 범위는 거래소 안내와 공시로 확인하세요.</li>
+      <li>시가총액·주가 미달의 회복기간·회복요건(현행 90거래일·45거래일 연속, 2027년 1월 1일부터 120거래일·10거래일 연속 및 누적 30거래일)과 2027년부터의 시총 미달 이익 요건(법차이익 10억 원)은 단순화해 체크박스로만 반영했습니다. 기업인수목적회사(SPAC)에는 매출·법차손·자본잠식·시총·주가 미달 요건이 적용되지 않습니다.</li>
       <li>리픽싱으로 생기는 회계상 평가손실이 법차손에 포함되는지 여부 등은 단순화한 계산에 반영되지 않았습니다.</li>
       <li>보호예수 해제 물량은 "해제되면 전량 매도"라는 최악의 시나리오로 압력 점수에 반영됩니다.</li>
     </ul>
@@ -1112,8 +1208,11 @@
   /* ================= 계산 로직 ================= */
   /* CORE:START */
   var YEAR = 2026;
-  var REV_LIMIT = 3000000000;       /* 2026년까지 30억 */
-  var MCAP_BUFFER = 60000000000;    /* 일평균 시총 600억 */
+  var BASIS_DATE = "2026-12-25";   /* 기준일: 현행 코스닥시장 상장규정(2026.9.23 시행) */
+  var REV_LIMIT = 3000000000;       /* 감사보고서 제출시점 2026.12.31까지 30억 */
+  var MCAP_LIMIT = 20000000000;     /* 시가총액 200억 (2026.7.1~2027.12.31, 2028.1.1~ 300억) */
+  var MCAP_BUFFER = 60000000000;    /* 일평균 시총 600억 — 매출액 요건 완충(2027.1.1부터) */
+  var PRICE_LIMIT = 1000;           /* 종가 1,000원 (2026.7.1 시행) */
   var LOSS_MIN = 1000000000;        /* 법차손 10억 */
   var EQUITY_MIN = 1000000000;      /* 자기자본 10억 */
   var IMPAIR_LIMIT = 50;            /* 자본잠식률 50% */
@@ -1194,7 +1293,7 @@
     });
   }
 
-  /** 관리종목·상장폐지 진단 */
+  /** 관리종목·상장폐지 진단 (2026-12-25 현행 기준) */
   function managementRisk(inp) {
     var revenue = Math.max(0, inp.revenue || 0);
     var capital = Math.max(0, inp.capital || 0);
@@ -1203,28 +1302,39 @@
     var equities = inp.equities || [0, 0, 0];
     var opinion = inp.opinion || "adequate";
     var avgMcap = Math.max(0, inp.avgMcap || 0);
+    var marketCap = Math.max(0, inp.marketCap || 0);
+    var sharePrice = Math.max(0, inp.sharePrice || 0);
+    var mcapLow30 = !!inp.mcapLow30;
+    var priceLow30 = !!inp.priceLow30;
+    var halfFullImpair = !!inp.halfFullImpair;
+    var priorOpinionFail = !!inp.priorOpinionFail;
     var exempt = !!inp.exempt;
     var alreadyManaged = !!inp.alreadyManaged;
 
     var impair = capital > 0 ? (capital - equity) / capital * 100 : 0;
     var fullImpair = equity <= 0;
-    var mcapBuffer = avgMcap >= 60 * 1000000000;
+    var mcapBuffer = avgMcap >= MCAP_BUFFER;   /* 2027.1.1부터 매출액 요건 완충 */
 
     var reasons = [];
     function add(key, label, hit, detail, value, limit, severity) {
       reasons.push({ key: key, label: label, hit: hit, detail: detail, value: value, limit: limit, severity: severity || 20 });
     }
 
-    var revHit = revenue < REV_LIMIT && !exempt && !mcapBuffer;
-    add("revenue", "매출액 30억 원 미만", revHit,
-      exempt ? "기술성장기업·이익미실현기업 유예가 적용되어 면제됩니다." :
-        (mcapBuffer ? "일평균 시가총액 600억 원 이상으로 적용에서 제외됩니다." :
-          "2026년 12월 31일까지 최근 사업연도 매출액 기준입니다."),
-      revenue, REV_LIMIT, 20);
+    var revHit = revenue < REV_LIMIT && !exempt;
+    var revDetail;
+    if (exempt) revDetail = "기술성장기업·이익미실현기업 유예가 적용되어 면제됩니다.";
+    else if (revHit) {
+      revDetail = "감사보고서 제출시점 2026년 12월 31일까지의 기준입니다. 2027년부터 50억 원, 2028년 75억 원, 2029년부터 100억 원으로 오릅니다.";
+      if (mcapBuffer) revDetail += " 입력한 일평균 시가총액은 600억 원 이상으로, 2027년 1월 1일부터는 매출액 요건이 면제됩니다.";
+    } else {
+      revDetail = "현행 기준(30억 원) 이상입니다. 2027년 1월 1일부터 50억 원, 2028년 75억 원, 2029년부터 100억 원으로 오릅니다.";
+      if (mcapBuffer) revDetail += " 2027년 1월 1일부터는 일평균 시가총액 600억 원 이상으로 매출액 요건이 면제됩니다.";
+    }
+    add("revenue", "매출액 30억 원 미만", revHit, revDetail, revenue, REV_LIMIT, 20);
 
-    var impairHit = impair >= IMPAIR_LIMIT;
+    var impairHit = impair >= IMPAIR_LIMIT || fullImpair;
     add("impair", "자본잠식률 50% 이상", impairHit,
-      fullImpair ? "자기자본이 0 이하로 자본전액잠식 — 형식적 상장폐지 사유입니다." :
+      fullImpair ? "자기자본이 0 이하인 자본전액잠식입니다. 사업연도 말 기준이면 형식적 상장폐지 사유(제54조제1항제6호)이고, 사업보고서 법정 제출기한까지 해소(적정 감사보고서)를 증명하면 제외됩니다." :
         "자본잠식률 = (자본금 − 자기자본) ÷ 자본금.",
       impair, IMPAIR_LIMIT, 30);
 
@@ -1245,12 +1355,43 @@
       "10억 원 이상이면서 그 해 말 자기자본의 50%를 넘는 손실이 2개 연도, 최근 연도에도 손실이 있어야 합니다.",
       hitYears.length, 2, 25);
 
-    var qualified = opinion === "qualified";
-    var fatal = opinion === "adverse" || opinion === "disclaimer";
-    add("opinion", "감사의견 적정 여부", qualified || fatal,
-      fatal ? "부적정·의견거절은 관리종목 지정과 상장폐지 사유에 함께 해당합니다." :
-        (qualified ? "한정의견은 관리종목 지정 사유입니다." : "적정의견입니다."),
-      qualified ? 1 : (fatal ? 2 : 0), 0, fatal ? 45 : 20);
+    var opinionFail = opinion === "qualified_scope" || opinion === "adverse" || opinion === "disclaimer";
+    var opinionRepeat = opinionFail && priorOpinionFail;
+    var opinionResolved = priorOpinionFail && !opinionFail;
+    var opinionDetail;
+    if (opinionRepeat) {
+      opinionDetail = "2년 연속 감사인 의견 미달로 이의신청 없이 즉시 상장폐지 사유입니다(제54조제1항제1호의2, 2025년 7월 10일 시행). 회생·워크아웃 기업은 심의를 거쳐 최대 1년 유예될 수 있습니다.";
+    } else if (opinionFail) {
+      opinionDetail = "형식적 상장폐지 사유입니다(제54조제1항제1호). 1년차에는 이의신청으로 개선기간을 받을 수 있고, 해소하지 못한 상태에서 다음 사업연도에도 감사의견 미달이면 즉시 상장폐지됩니다.";
+    } else if (opinion === "qualified_other") {
+      opinionDetail = "감사범위 제한이 아닌 한정의견은 감사인 의견 미달에 해당하지 않습니다. 계속기업 존속능력 불확실성에 의한 한정은 투자주의 환기종목 사유이고, 2년 연속이면 실질심사 사유입니다.";
+      if (opinionResolved) opinionDetail += " 전년도 감사의견 미달은 해소되지만, 해소된 경우 상장적격성 실질심사 사유가 됩니다(제56조제1항제13호).";
+    } else {
+      opinionDetail = opinionResolved ? "적정의견입니다. 다만 전년도 감사인 의견 미달이 해소되어 상장적격성 실질심사 사유가 됩니다(제56조제1항제13호)." : "적정의견입니다.";
+    }
+    add("opinion", "감사의견 (부적정·의견거절·감사범위 제한 한정)", opinionFail, opinionDetail,
+      opinionFail ? 2 : 0, 0, opinionRepeat ? 60 : 45);
+
+    var mcapHit = mcapLow30;
+    var mcapDetail;
+    if (mcapHit) mcapDetail = "관리종목 지정 사유입니다(제53조제1항제5호, 기준 200억 원). 지정 후 90거래일 이내에 45거래일 연속 200억 원 이상을 회복하지 못하면 형식적 상장폐지 사유가 됩니다(제54조제1항제12호). 2027년 1월 1일부터는 최근 사업연도 법인세비용차감전계속사업이익 10억 원 이상인 날은 산정에서 제외되고, 회복기간은 120거래일·회복요건은 10거래일 연속 및 누적 30거래일로 완화됩니다.";
+    else if (marketCap > 0 && marketCap < MCAP_LIMIT) mcapDetail = "입력한 시가총액은 200억 원 미만이지만, 30거래일 연속 이어져야 관리종목 사유가 됩니다.";
+    else if (marketCap >= MCAP_LIMIT) mcapDetail = "기준(200억 원) 이상입니다. 2028년 1월 1일부터 기준이 300억 원으로 오릅니다.";
+    else mcapDetail = "보통주 시가총액이 30거래일 연속 200억 원 미만이면 관리종목 사유입니다.";
+    add("mcapLow", "시가총액 200억 원 미만 (30거래일 연속)", mcapHit, mcapDetail, marketCap, MCAP_LIMIT, 25);
+
+    var priceHit = priceLow30;
+    var priceDetail;
+    if (priceHit) priceDetail = "관리종목 지정 사유입니다(제53조제1항제5호의2, 2026년 7월 1일 시행). 지정 후 90거래일 이내에 45거래일 연속 1,000원 이상을 회복하지 못하거나 주식병합·감자로 우회하면 형식적 상장폐지 사유가 됩니다(제54조제1항제13호). 2027년 1월 1일부터 회복기간은 120거래일·회복요건은 10거래일 연속 및 누적 30거래일로 완화됩니다.";
+    else if (sharePrice > 0 && sharePrice < PRICE_LIMIT) priceDetail = "입력한 종가는 1,000원 미만이지만, 30거래일 연속 이어져야 관리종목 사유가 됩니다.";
+    else if (sharePrice >= PRICE_LIMIT) priceDetail = "기준(1,000원) 이상입니다.";
+    else priceDetail = "종가가 30거래일 연속 1,000원 미만이면 관리종목 사유입니다.";
+    add("priceLow", "주가 1,000원 미만 (30거래일 연속)", priceHit, priceDetail, sharePrice, PRICE_LIMIT, 25);
+
+    add("halfImpair", "반기 말 자본전액잠식", halfFullImpair,
+      halfFullImpair ? "상장적격성 실질심사 사유입니다(제56조제1항제17호의2, 2026년 6월 1일 시행 · 2026년 상반기 반기보고서부터 적용)." :
+        "최근 반기 말 자기자본이 0 이하이면 체크하세요(2026년 상반기 반기보고서부터 실질심사 사유).",
+      0, 0, 30);
 
     var score = 0;
     if (revHit) score += 20;
@@ -1258,12 +1399,17 @@
     if (fullImpair) score += 30;
     if (equityHit) score += 20;
     if (lossHit) score += 25;
-    if (qualified) score += 20;
-    if (fatal) score += 45;
+    if (mcapHit) score += 25;
+    if (priceHit) score += 25;
+    if (halfFullImpair) score += 30;
+    if (opinionFail) score += opinionRepeat ? 60 : 45;
     if (alreadyManaged) score += 10;
     score = clamp(Math.round(score), 0, 100);
 
     var anyHit = reasons.some(function (r) { return r.hit; });
+    var delisting = fullImpair || opinionFail;
+    var immediateDelist = opinionRepeat;
+    var review = halfFullImpair || opinionResolved || (alreadyManaged && (revHit || lossHit || impairHit || equityHit));
 
     return {
       reasons: reasons,
@@ -1271,10 +1417,11 @@
       grade: riskGrade(score),
       impairment: impair,
       fullImpair: fullImpair,
-      delisting: fullImpair || fatal,
+      delisting: delisting,
+      immediateDelist: immediateDelist,
       hitYears: hitYears,
       anyHit: anyHit,
-      review: alreadyManaged && anyHit,   /* 실질심사 단계 */
+      review: review,
       mcapBuffer: mcapBuffer,
       exempt: exempt
     };
@@ -1348,14 +1495,20 @@
   function readManage() {
     return {
       revenue: readMoney($("in-rev")),
-      avgMcap: readMoney($("in-mcap")),
+      avgMcap: readMoney($("in-avgmcap")),
+      marketCap: readMoney($("in-mktcap")),
+      sharePrice: readMoney($("in-lastprice")),
       capital: readMoney($("in-capital")),
       equity: readMoney($("in-equity")),
       losses: [readMoney($("in-loss1")), readMoney($("in-loss2")), readMoney($("in-loss3"))],
       equities: [readMoney($("in-eq1")), readMoney($("in-eq2")), readMoney($("in-eq3"))],
       opinion: $("sel-opinion").value,
       exempt: $("chk-exempt").checked,
-      alreadyManaged: $("chk-managed").checked
+      alreadyManaged: $("chk-managed").checked,
+      mcapLow30: $("chk-mcap-low").checked,
+      priceLow30: $("chk-price-low").checked,
+      halfFullImpair: $("chk-half-full").checked,
+      priorOpinionFail: $("chk-opinion-prior").checked
     };
   }
 
@@ -1495,10 +1648,13 @@
     var r = managementRisk(inp);
 
     var st = $("st-manage");
-    st.className = "status " + (r.delisting ? "status--danger" : (r.anyHit ? "status--warn" : "status--ok"));
+    st.className = "status " + ((r.delisting || r.immediateDelist) ? "status--danger" : ((r.anyHit || r.review) ? "status--warn" : "status--ok"));
     var txt = $("st-manage-text");
     txt.innerHTML = "";
-    var head = r.delisting ? "상장폐지 사유에 해당합니다" : (r.review ? "상장적격성 실질심사 단계입니다" : (r.anyHit ? "관리종목 지정 사유가 있습니다" : "주요 관리종목 사유에 해당하지 않습니다"));
+    var head = r.immediateDelist ? "2년 연속 감사의견 미달 — 즉시 상장폐지 사유입니다"
+      : (r.delisting ? "상장폐지 사유에 해당합니다"
+      : (r.review ? "상장적격성 실질심사 사유에 해당합니다"
+      : (r.anyHit ? "관리종목 지정 사유가 있습니다" : "주요 관리종목 사유에 해당하지 않습니다")));
     txt.appendChild(document.createTextNode(head));
     var hitCount = r.reasons.filter(function (x) { return x.hit; }).length;
     var small = document.createElement("small");
@@ -1518,9 +1674,11 @@
     $("out-impair").textContent = r.impairment <= 0 ? "잠식 없음" : (r.impairment.toFixed(1) + "%" + (r.fullImpair ? " (전액잠식)" : ""));
     $("out-equity").textContent = wonShort(inp.equity);
     $("out-loss-years").textContent = r.hitYears.length + "개 연도";
-    $("out-opinion").textContent = ({ adequate: "적정", qualified: "한정", adverse: "부적정", disclaimer: "의견거절" })[inp.opinion];
-    $("out-delisting").textContent = r.delisting ? "해당" : "미해당";
-    $("out-delisting").className = r.delisting ? "danger" : "ok";
+    $("out-opinion").textContent = ({ adequate: "적정", qualified_scope: "한정(감사범위 제한)", qualified_other: "한정(그 외)", adverse: "부적정", disclaimer: "의견거절" })[inp.opinion];
+    $("out-mcap").textContent = inp.marketCap > 0 ? wonShort(inp.marketCap) : "—";
+    $("out-price").textContent = inp.sharePrice > 0 ? fmt(inp.sharePrice) + "원" : "—";
+    $("out-delisting").textContent = r.immediateDelist ? "해당 (즉시)" : (r.delisting ? "해당" : "미해당");
+    $("out-delisting").className = (r.delisting || r.immediateDelist) ? "danger" : "ok";
 
     var box = $("out-risk-items");
     box.innerHTML = "";
@@ -1536,17 +1694,22 @@
       box.appendChild(div);
     });
 
-    $("out-manage-note").textContent = r.review
-      ? "이미 관리종목인 상태에서 같은 사유가 지속되면 상장적격성 실질심사 대상이 됩니다. 다음 사업연도 개선 여부가 핵심입니다."
-      : (r.mcapBuffer ? "일평균 시가총액 600억 원 이상으로 매출액 요건은 적용되지 않습니다." : "실제 판정은 한국거래소가 감사의견이 적정인 재무제표로 합니다.");
+    var note;
+    if (r.immediateDelist) note = "전년도 감사의견 미달을 해소하지 못한 상태에서 2년 연속 미달하여 이의신청 없이 즉시 상장폐지 사유에 해당합니다. 회생·워크아웃 기업은 심의를 거쳐 최대 1년 유예될 수 있습니다.";
+    else if (r.review) note = "이미 관리종목이거나 실질심사 사유가 발생한 상태입니다. 다음 사업연도 개선 여부가 핵심입니다.";
+    else if (r.delisting) note = "감사의견 미달은 1년차에 이의신청으로 개선기간을 받을 수 있습니다. 감사범위 제한이 아닌 한정의견은 감사인 의견 미달에 해당하지 않습니다.";
+    else if (r.mcapBuffer) note = "일평균 시가총액 600억 원 이상은 2027년 1월 1일부터 매출액 요건 완충으로 적용됩니다(현행 2026년 기준에는 미적용).";
+    else note = "실제 판정은 한국거래소가 공시된 재무제표와 규정으로 합니다.";
+    $("out-manage-note").textContent = note;
 
     /* 다음 단계 */
     var steps = $("out-steps");
     steps.innerHTML = "";
     var stageList = [
       { t: "1단계 · 관리종목 지정", d: "사유가 확인된 날의 다음 날부터 관리종목으로 지정되고 매매거래가 정지될 수 있습니다.", on: r.anyHit },
-      { t: "2단계 · 지정 지속", d: "다음 사업연도에도 같은 사유가 계속되면 상장적격성 실질심사 사유가 발생합니다.", on: r.review },
-      { t: "3단계 · 형식적 상장폐지", d: "자본전액잠식, 부적정·의견거절은 곧바로 형식적 상장폐지 사유입니다.", on: r.delisting }
+      { t: "2단계 · 상장적격성 실질심사", d: "관리종목 사유가 다음 사업연도에도 이어지거나, 반기 말 자본전액잠식·감사의견 변경으로 해소한 경우 실질심사 대상이 됩니다.", on: r.review },
+      { t: "3단계 · 형식적 상장폐지", d: "사업연도 말 자본전액잠식, 감사의견 미달(부적정·의견거절·감사범위 제한 한정), 시총·주가 미달 후 회복 실패는 형식적 상장폐지 사유입니다(감사의견 1년차는 이의신청 가능).", on: r.delisting },
+      { t: "즉시 상장폐지 · 2년 연속 감사의견 미달", d: "감사의견 미달을 해소하지 못한 상태에서 2년 연속 미달하면 이의신청 없이 즉시 상장폐지됩니다(2025.7.10 시행).", on: r.immediateDelist }
     ];
     stageList.forEach(function (s) {
       var div = document.createElement("div");
@@ -1566,9 +1729,9 @@
     mixed: { shares: 8000000, price: 3200, cbBalance: 15000000000, cbPrice: 4000, floor: 0.7, bwBalance: 5000000000, bwPrice: 3500, newShares: 2000000, lockup: 1500000 }
   };
   var PRESETS_M = {
-    safe: { revenue: 45000000000, mcap: 0, capital: 5000000000, equity: 30000000000, losses: [0, 0, 0], eqs: [0, 0, 0], opinion: "adequate", exempt: false, managed: false },
-    watch: { revenue: 2500000000, mcap: 0, capital: 5000000000, equity: 3000000000, losses: [1200000000, 300000000, 1500000000], eqs: [5000000000, 4000000000, 3000000000], opinion: "adequate", exempt: false, managed: false },
-    risk: { revenue: 12000000000, mcap: 0, capital: 10000000000, equity: 4000000000, losses: [6000000000, 2000000000, 4000000000], eqs: [10000000000, 8000000000, 4000000000], opinion: "qualified", exempt: false, managed: true }
+    safe: { revenue: 45000000000, avgMcap: 0, marketCap: 0, sharePrice: 0, capital: 5000000000, equity: 30000000000, losses: [0, 0, 0], eqs: [0, 0, 0], opinion: "adequate", exempt: false, managed: false, mcapLow30: false, priceLow30: false, halfFullImpair: false, priorOpinionFail: false },
+    watch: { revenue: 2500000000, avgMcap: 0, marketCap: 0, sharePrice: 0, capital: 5000000000, equity: 3000000000, losses: [1200000000, 300000000, 1500000000], eqs: [5000000000, 4000000000, 3000000000], opinion: "adequate", exempt: false, managed: false, mcapLow30: false, priceLow30: false, halfFullImpair: false, priorOpinionFail: false },
+    risk: { revenue: 12000000000, avgMcap: 0, marketCap: 15000000000, sharePrice: 3500, capital: 10000000000, equity: 4000000000, losses: [6000000000, 2000000000, 4000000000], eqs: [10000000000, 8000000000, 4000000000], opinion: "adequate", exempt: false, managed: true, mcapLow30: false, priceLow30: false, halfFullImpair: false, priorOpinionFail: false }
   };
 
   function applyDilutionPreset(key) {
@@ -1590,7 +1753,9 @@
     var p = PRESETS_M[key];
     if (!p) return;
     $("in-rev").value = thousands(p.revenue);
-    $("in-mcap").value = thousands(p.mcap);
+    $("in-avgmcap").value = thousands(p.avgMcap);
+    $("in-mktcap").value = thousands(p.marketCap);
+    $("in-lastprice").value = thousands(p.sharePrice);
     $("in-capital").value = thousands(p.capital);
     $("in-equity").value = thousands(p.equity);
     $("in-loss1").value = thousands(p.losses[0]);
@@ -1602,6 +1767,10 @@
     $("sel-opinion").value = p.opinion;
     $("chk-exempt").checked = p.exempt;
     $("chk-managed").checked = p.managed;
+    $("chk-mcap-low").checked = p.mcapLow30;
+    $("chk-price-low").checked = p.priceLow30;
+    $("chk-half-full").checked = p.halfFullImpair;
+    $("chk-opinion-prior").checked = p.priorOpinionFail;
     renderManage();
   }
 
@@ -1629,17 +1798,17 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     ["in-shares", "in-price", "in-cb-bal", "in-cb-price", "in-bw-bal", "in-bw-price", "in-new", "in-lockup",
-      "in-rev", "in-mcap", "in-capital", "in-equity", "in-loss1", "in-loss2", "in-loss3", "in-eq1", "in-eq2", "in-eq3"
+      "in-rev", "in-avgmcap", "in-mktcap", "in-lastprice", "in-capital", "in-equity", "in-loss1", "in-loss2", "in-loss3", "in-eq1", "in-eq2", "in-eq3"
     ].forEach(function (id) {
       var el = $(id);
       if (!el) return;
       bindMoney(el);
-      var isManage = ["in-rev", "in-mcap", "in-capital", "in-equity", "in-loss1", "in-loss2", "in-loss3", "in-eq1", "in-eq2", "in-eq3"].indexOf(id) >= 0;
+      var isManage = ["in-rev", "in-avgmcap", "in-mktcap", "in-lastprice", "in-capital", "in-equity", "in-loss1", "in-loss2", "in-loss3", "in-eq1", "in-eq2", "in-eq3"].indexOf(id) >= 0;
       el.addEventListener("input", isManage ? renderManage : renderDilution);
     });
     $("sel-refix").addEventListener("change", renderDilution);
     $("sel-opinion").addEventListener("change", renderManage);
-    ["chk-exempt", "chk-managed"].forEach(function (id) { $(id).addEventListener("change", renderManage); });
+    ["chk-exempt", "chk-managed", "chk-mcap-low", "chk-price-low", "chk-half-full", "chk-opinion-prior"].forEach(function (id) { $(id).addEventListener("change", renderManage); });
     document.querySelectorAll("[data-preset]").forEach(function (b) {
       b.addEventListener("click", function () {
         var key = b.getAttribute("data-preset");
